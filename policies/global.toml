@@ -1,0 +1,30 @@
+# Global admission policy configuration (v0.2)
+
+[defaults]
+# Require HTTPS download URLs; reject plaintext HTTP
+require_https = true
+# Require strong checksum algorithms (sha512 / b2 / sha384 / sha256 / sha224)
+require_strong_checksum = true
+# Supported Debian target architectures
+allowed_architectures = ["amd64", "all"]
+# Exclude unstable / rolling preview channels from default stable catalog
+exclude_unstable_pkgbase_keywords = [
+    "nightly",
+    "autobuild",
+    "canary",
+    "insiders",
+    "alpha",
+    "beta",
+    "pre-bin",
+    "preview",
+    "rc-bin",
+    "git",
+]
+# Packages exceeding this annual commit count are isolated for manual review
+max_annual_commits_for_auto = 120
+# Whether to reject packages whose raw control Package field has uppercase letters
+reject_uppercase_package_by_default = false
+# Require passing offline Ubuntu 24.04 APT simulation (L3)
+require_apt_simulation = true
+# Golden tier requires GitHub Releases hosting
+golden_require_github_release = true

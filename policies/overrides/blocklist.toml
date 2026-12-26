@@ -1,0 +1,25 @@
+# Explicit blocklist overrides (third-party Wine wrappers, overly generic names, gated hosts)
+
+[[blocked_packages]]
+package = "com.qq.wecom.spark"
+reason = "Third-party Spark Store Wine wrapper; excluded under v1 native Linux .deb scope"
+
+[[blocked_packages]]
+package = "github"
+reason = "Overly generic Debian package name; requires explicit naming/alias review"
+
+[[blocked_domains]]
+domain = "com-store-packages.uniontech.com"
+reason = "Returned HTTP 403 on 12/12 full-scan probes due to server-side gating"
+
+[[blocked_domains]]
+domain = "d.store.deepinos.org.cn"
+reason = "Third-party store hosting mixed Wine/repackaged binaries with unstable TLS"
+
+[[blocked_domains]]
+domain = "d.spark-app.store"
+reason = "Third-party Spark Store mirror; not an upstream vendor Linux release channel"
+
+[[blocked_domains]]
+domain = "www.dropbox.com"
+reason = "Shared links frequently serve HTML preview pages instead of direct .deb payloads"

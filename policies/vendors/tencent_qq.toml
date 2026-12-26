@@ -1,0 +1,12 @@
+# Vendor allowlist policy: Tencent QQ (native Linux build)
+policy_id = "tencent_qq"
+vendor = "Tencent"
+package = "linuxqq"
+pkgbase = "linuxqq"
+channel = "stable"
+allowed_domains = ["dldir1v6.qq.com", "dldir1.qq.com", "qqdl.gtimg.cn"]
+allowed_architectures = ["amd64"]
+website = "https://im.qq.com/linuxqq/"
+pretty_name = "QQ"
+require_strong_checksum = true
+notes = "Verified install and purge in isolated Ubuntu 24.04 KVM VM; monitor release channel path"

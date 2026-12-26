@@ -1,0 +1,12 @@
+# Vendor allowlist policy: Alibaba DingTalk
+policy_id = "alibaba_dingtalk"
+vendor = "Alibaba"
+package = "com.alibabainc.dingtalk"
+pkgbase = "dingtalk-bin"
+channel = "stable"
+allowed_domains = ["dtapp-pub.dingtalk.com"]
+allowed_architectures = ["amd64"]
+website = "https://www.dingtalk.com/"
+pretty_name = "DingTalk"
+require_strong_checksum = true
+notes = "Verified cross-version upgrade and purge in isolated Ubuntu 24.04 KVM VM"

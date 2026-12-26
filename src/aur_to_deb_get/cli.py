@@ -1,0 +1,326 @@
+"""Command-line interface for aur-to-deb-get."""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+from pathlib import Path
+import sys
+
+from .extract import extract_deb_sources
+from .generate import export_deb_get_repository, export_json_index
+from .generate.deb_get import load_debget_manifest_names
+from .inspect import deduplicate_candidates
+from .models import PackageRecord, dump_package_toml, load_package_toml
+from .publish import validate_deb_get_repository
+from .store import SqliteStore
+from .sync import compute_delta, load_aur_meta_gz
+from .verify import PolicyEngine
+
+
+def _load_optional_overlap_sets(
+    debget_snapshot: Path | None,
+    debget_manifest: Path | None,
+    ubuntu_packages_json: Path | None,
+) -> tuple[set[str], set[str], set[str], dict[str, list[str]]]:
+    dg_enabled: set[str] = set()
+    dg_retired: set[str] = set()
+    dg_gh_repos: dict[str, list[str]] = {}
+    ub_pkgs: set[str] = set()
+
+    if debget_snapshot and debget_snapshot.is_file():
+        snap = json.loads(debget_snapshot.read_text(encoding="utf-8"))
+        dg_enabled = set(snap.get("enabled", []))
+        dg_retired = set(snap.get("retired", []))
+        dg_gh_repos = snap.get("github_repos", {})
+    elif debget_manifest and debget_manifest.is_file():
+        dg_enabled, dg_retired = load_debget_manifest_names(debget_manifest)
+
+    if ubuntu_packages_json and ubuntu_packages_json.is_file():
+        ub_pkgs = set(json.loads(ubuntu_packages_json.read_text(encoding="utf-8")))
+
+    return dg_enabled, dg_retired, ub_pkgs, dg_gh_repos
+
+
+def _evaluate_from_db(
+    db_path: Path,
+    policies_dir: Path,
+    debget_snapshot: Path | None,
+    debget_manifest: Path | None,
+    ubuntu_packages_json: Path | None,
+) -> tuple[dict, list[tuple[PackageRecord, object]]]:
+    store = SqliteStore(db_path, read_only=True)
+    overview = store.get_overview_stats()
+    entries = store.load_active_parsed_entries()
+    engine = PolicyEngine.from_dir(policies_dir)
+    dg_en, dg_ret, ub_pkgs, dg_gh = _load_optional_overlap_sets(
+        debget_snapshot, debget_manifest, ubuntu_packages_json
+    )
+    deduped = deduplicate_candidates(
+        entries,
+        debget_enabled=dg_en,
+        debget_retired=dg_ret,
+        ubuntu_packages=ub_pkgs,
+        debget_github_repos=dg_gh,
+        pinned_pkgbases=engine.pinned_pkgbases(),
+    )
+    evaluated = [engine.evaluate(item) for item in deduped]
+    return overview, evaluated
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    overview, evaluated = _evaluate_from_db(
+        Path(args.db),
+        Path(args.policies),
+        Path(args.debget_snapshot) if args.debget_snapshot else None,
+        Path(args.debget_manifest) if args.debget_manifest else None,
+        Path(args.ubuntu_packages) if args.ubuntu_packages else None,
+    )
+    tier_counts = collections.Counter(dec.tier for _, dec in evaluated)
+    reject_reasons = collections.Counter()
+    warning_counts = collections.Counter()
+    for _, dec in evaluated:
+        for r in dec.reasons:
+            reject_reasons[r.split(":", 1)[0]] += 1
+        for w in dec.warnings:
+            warning_counts[w.split(":", 1)[0]] += 1
+
+    payload = {
+        "database_overview": overview,
+        "deduplicated_amd64_all_packages": len(evaluated),
+        "policy_tiers": dict(tier_counts),
+        "top_rejection_reasons": dict(reject_reasons.most_common(12)),
+        "warning_summary": dict(warning_counts.most_common(10)),
+    }
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def cmd_export_toml(args: argparse.Namespace) -> int:
+    _, evaluated = _evaluate_from_db(
+        Path(args.db),
+        Path(args.policies),
+        Path(args.debget_snapshot) if args.debget_snapshot else None,
+        Path(args.debget_manifest) if args.debget_manifest else None,
+        Path(args.ubuntu_packages) if args.ubuntu_packages else None,
+    )
+    allowed_tiers = set(args.tier.split(","))
+    if "all" in allowed_tiers:
+        allowed_tiers = {"vendor_approved", "golden", "standard"}
+
+    selected: list[PackageRecord] = []
+    for rec, dec in evaluated:
+        if not dec.allowed or dec.tier not in allowed_tiers:
+            continue
+        if args.min_popularity > 0 and rec.upstream.popularity < args.min_popularity:
+            continue
+        if args.exclude_warnings and dec.warnings:
+            continue
+        selected.append(rec)
+        if args.limit > 0 and len(selected) >= args.limit:
+            break
+
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for old in out_dir.glob("*.toml"):
+        old.unlink()
+
+    for rec in selected:
+        (out_dir / f"{rec.name}.toml").write_text(dump_package_toml(rec), encoding="utf-8")
+
+    print(
+        json.dumps(
+            {
+                "exported_toml_count": len(selected),
+                "output_dir": str(out_dir.resolve()),
+                "tiers": sorted(allowed_tiers),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def _load_catalog_records(catalog_dir: Path) -> list[PackageRecord]:
+    return [load_package_toml(p) for p in sorted(catalog_dir.glob("*.toml"))]
+
+
+def cmd_generate_repo(args: argparse.Namespace) -> int:
+    records = _load_catalog_records(Path(args.catalog))
+    main_enabled: set[str] = set()
+    if args.debget_manifest:
+        main_enabled, _ = load_debget_manifest_names(Path(args.debget_manifest))
+
+    report = export_deb_get_repository(
+        records,
+        Path(args.out),
+        args.repo_url,
+        debget_main_enabled=main_enabled,
+        codenames=tuple(args.codenames.split(",")),
+    )
+    print(
+        json.dumps(
+            {
+                "repo_url": report.repo_url,
+                "output_dir": str(report.output_dir.resolve()),
+                "exported_count": len(report.exported_packages),
+                "skipped_count": len(report.skipped_packages),
+                "skipped": [{"package": p, "reason": r} for p, r in report.skipped_packages],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_export_json(args: argparse.Namespace) -> int:
+    records = _load_catalog_records(Path(args.catalog))
+    out = export_json_index(records, Path(args.out))
+    print(json.dumps({"exported_count": len(records), "output_path": str(out.resolve())}, indent=2))
+    return 0
+
+
+def cmd_validate_repo(args: argparse.Namespace) -> int:
+    main_enabled: set[str] = set()
+    if args.debget_manifest:
+        main_enabled, _ = load_debget_manifest_names(Path(args.debget_manifest))
+
+    report = validate_deb_get_repository(
+        Path(args.repo),
+        debget_main_enabled=main_enabled,
+        run_bash_syntax_check=(not args.skip_bash_check),
+    )
+    print(
+        json.dumps(
+            {
+                "passed": report.passed,
+                "checked_packages": report.checked_packages,
+                "error_count": len(report.errors),
+                "errors": list(report.errors),
+            },
+            indent=2,
+        )
+    )
+    return 0 if report.passed else 1
+
+
+def cmd_inspect_srcinfo(args: argparse.Namespace) -> int:
+    text = Path(args.file).read_text(encoding="utf-8", errors="replace")
+    sources = extract_deb_sources(text, x86_only=(not args.all_arches))
+    payload = [
+        {
+            "pkgbase": s.pkgbase,
+            "srcinfo_version": s.srcinfo_version,
+            "src_slot": s.src_slot,
+            "url": s.url,
+            "domain": s.domain,
+            "is_github_release": s.is_github_release,
+            "github_repo": s.github_repo,
+            "checksum_algorithm": s.strongest_checksum.algorithm,
+            "checksum_strength": s.strongest_checksum.strength,
+        }
+        for s in sources
+    ]
+    print(json.dumps(payload, indent=2))
+    return 0
+
+
+def cmd_delta_plan(args: argparse.Namespace) -> int:
+    import sqlite3
+
+    with sqlite3.connect(f"file:{Path(args.db).resolve()}?mode=ro", uri=True) as conn:
+        where_clause = "" if args.include_inactive else "WHERE has_maintainer = 1 AND is_out_of_date = 0"
+        existing = {
+            str(r[0]): int(r[1] or 0)
+            for r in conn.execute(f"SELECT pkgbase, last_modified FROM aur_pkgbases {where_clause}")
+        }
+    fresh = load_aur_meta_gz(Path(args.meta_gz))
+    delta = compute_delta(existing, fresh, active_only=(not args.include_inactive))
+    print(
+        json.dumps(
+            {
+                "added_count": len(delta.added),
+                "updated_count": len(delta.updated),
+                "removed_count": len(delta.removed),
+                "unchanged_count": delta.unchanged_count,
+                "sample_updated": list(delta.updated[:15]),
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="aur-to-deb-get",
+        description="Automated cross-distribution native .deb metadata sync engine.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add_db_args(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--db", required=True, help="Path to SQLite scan database")
+        p.add_argument("--policies", default="./policies", help="Path to policies directory")
+        p.add_argument("--debget-snapshot", default=None, help="Path to debget_snapshot.json")
+        p.add_argument("--debget-manifest", default=None, help="Path to official deb-get 01-main/manifest")
+        p.add_argument("--ubuntu-packages", default=None, help="Path to ubuntu_packages.json")
+
+    p_stats = sub.add_parser("stats", help="Summarize SQLite database and policy tier breakdown")
+    add_db_args(p_stats)
+    p_stats.set_defaults(func=cmd_stats)
+
+    p_toml = sub.add_parser("export-toml", help="Export policy-admitted packages to declarative TOML files")
+    add_db_args(p_toml)
+    p_toml.add_argument("--out", required=True, help="Output directory for TOML catalog files")
+    p_toml.add_argument(
+        "--tier",
+        default="vendor_approved,golden",
+        help="Comma-separated tiers to export (vendor_approved,golden,standard,all)",
+    )
+    p_toml.add_argument("--min-popularity", type=float, default=0.0, help="Minimum AUR popularity filter")
+    p_toml.add_argument("--limit", type=int, default=0, help="Maximum number of packages to export (0 = unlimited)")
+    p_toml.add_argument("--exclude-warnings", action="store_true", help="Exclude records with policy warnings")
+    p_toml.set_defaults(func=cmd_export_toml)
+
+    p_repo = sub.add_parser("generate-repo", help="Generate a deb-get external repository from TOML catalog")
+    p_repo.add_argument("--catalog", required=True, help="Input directory containing TOML package records")
+    p_repo.add_argument("--out", required=True, help="Output repository directory")
+    p_repo.add_argument("--repo-url", required=True, help="Public HTTPS base URL for the repository")
+    p_repo.add_argument("--debget-manifest", default=None, help="Path to official deb-get 01-main/manifest")
+    p_repo.add_argument("--codenames", default="noble", help="Comma-separated supported Ubuntu codenames")
+    p_repo.set_defaults(func=cmd_generate_repo)
+
+    p_json = sub.add_parser("export-json", help="Export JSON API index from TOML catalog")
+    p_json.add_argument("--catalog", required=True, help="Input directory containing TOML package records")
+    p_json.add_argument("--out", required=True, help="Output JSON file path")
+    p_json.set_defaults(func=cmd_export_json)
+
+    p_val = sub.add_parser("validate-repo", help="Validate generated deb-get external repository safety and integrity")
+    p_val.add_argument("--repo", required=True, help="Path to generated deb-get repository directory")
+    p_val.add_argument("--debget-manifest", default=None, help="Path to official deb-get 01-main/manifest")
+    p_val.add_argument("--skip-bash-check", action="store_true", help="Skip bash -n syntax validation")
+    p_val.set_defaults(func=cmd_validate_repo)
+
+    p_src = sub.add_parser("inspect-srcinfo", help="Statically extract .deb sources from a .SRCINFO file")
+    p_src.add_argument("file", help="Path to a .SRCINFO file")
+    p_src.add_argument("--all-arches", action="store_true", help="Include non-x86_64 source slots")
+    p_src.set_defaults(func=cmd_inspect_srcinfo)
+
+    p_delta = sub.add_parser("delta-plan", help="Compute incremental AUR pkgbase delta against a fresh meta archive")
+    p_delta.add_argument("--db", required=True, help="Path to existing SQLite scan database")
+    p_delta.add_argument("--meta-gz", required=True, help="Path to fresh packages-meta-ext-v1.json.gz")
+    p_delta.add_argument("--include-inactive", action="store_true", help="Include orphaned or out-of-date pkgbases")
+    p_delta.set_defaults(func=cmd_delta_plan)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,12 @@
+# Vendor allowlist policy: ByteDance Feishu
+policy_id = "bytedance_feishu"
+vendor = "ByteDance"
+package = "bytedance-feishu-stable"
+pkgbase = "feishu-bin"
+channel = "stable"
+allowed_domains = ["sf3-cn.feishucdn.com", "sf16-va.larksuitecdn.com", "lf3-static.bytednsdoc.com"]
+allowed_architectures = ["amd64"]
+website = "https://www.feishu.cn/"
+pretty_name = "Feishu"
+require_strong_checksum = true
+notes = "Verified install and purge in isolated Ubuntu 24.04 KVM VM"
