@@ -16,7 +16,12 @@ from .models import PackageRecord, dump_package_toml, load_package_toml
 from .publish import validate_deb_get_repository
 from .store import SqliteStore
 from .sync import compute_delta, load_aur_meta_gz
-from .verify import PolicyEngine
+from .verify import (
+    PolicyEngine,
+    fetch_ubuntu_cloud_image,
+    verify_package_lifecycle,
+    write_updated_toml,
+)
 
 
 def _load_optional_overlap_sets(
@@ -252,6 +257,103 @@ def cmd_delta_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_fetch_cloud_image(args: argparse.Namespace) -> int:
+    img = fetch_ubuntu_cloud_image(Path(args.out_dir))
+    print(json.dumps({"image_path": str(img.resolve()), "size_bytes": img.stat().st_size}, indent=2))
+    return 0
+
+
+def cmd_verify_package(args: argparse.Namespace) -> int:
+    target = Path(args.toml)
+    toml_files = sorted(target.glob("*.toml")) if target.is_dir() else [target]
+    if not toml_files:
+        print(json.dumps({"error": f"no TOML files found at {target}"}))
+        return 1
+    if len(toml_files) > 1 and args.prior_deb:
+        print(json.dumps({"error": "--prior-deb can only be used when verifying a single TOML file"}))
+        return 1
+
+    reports = []
+    all_passed = True
+    for tf in toml_files:
+        rec = load_package_toml(tf)
+        rep = verify_package_lifecycle(
+            rec,
+            ubuntu_lists_dir=Path(args.ubuntu_lists),
+            noble_list_path=Path(args.noble_list),
+            work_cache_dir=Path(args.cache_dir),
+            backend=args.backend,
+            local_deb_path=Path(args.local_deb) if args.local_deb else None,
+            prior_deb_path=Path(args.prior_deb) if args.prior_deb else None,
+            base_cloud_image=Path(args.cloud_image) if args.cloud_image else None,
+            container_image=args.container_image,
+        )
+        if args.update_toml:
+            write_updated_toml(tf, rep.updated_record)
+        if not rep.passed:
+            all_passed = False
+
+        item = {
+            "package": rep.package_name,
+            "version": rep.target_version,
+            "passed": rep.passed,
+            "achieved_level": rep.achieved_level,
+            "backend": args.backend,
+            "l1": {
+                "passed": rep.l1.passed,
+                "size_bytes": rep.l1.size_bytes,
+                "algorithm": rep.l1.expected_algorithm,
+                "sha256": rep.l1.sha256_digest,
+                "maintainer_scripts": list(rep.l1.maintainer_scripts),
+                "systemd_units": list(rep.l1.systemd_units),
+            },
+            "l3": {
+                "passed": rep.l3.passed if rep.l3 else False,
+                "dep_count": len(rep.l3.dep_relative_paths) if rep.l3 else 0,
+            },
+            "lifecycle": (
+                {
+                    "passed": rep.lifecycle.passed,
+                    "level": rep.lifecycle.level,
+                    "prior_version": rep.lifecycle.prior_version,
+                    "install_ok": rep.lifecycle.install_ok,
+                    "upgrade_ok": rep.lifecycle.upgrade_ok,
+                    "purge_ok": rep.lifecycle.purge_ok,
+                    "installed_state": rep.lifecycle.installed_state,
+                    "purged_state": rep.lifecycle.purged_state,
+                    "detected_binaries": list(rep.lifecycle.detected_binaries),
+                    "detected_desktop_files": list(rep.lifecycle.detected_desktop_files),
+                    "duration_sec": rep.lifecycle.duration_sec,
+                    "verified_at": rep.lifecycle.verified_at,
+                    **(
+                        {"log_excerpt": rep.lifecycle.log_excerpt[-1500:]}
+                        if not rep.lifecycle.passed
+                        else {}
+                    ),
+                }
+                if rep.lifecycle
+                else None
+            ),
+            "errors": list(rep.errors),
+            "warnings": list(rep.warnings),
+        }
+        reports.append(item)
+
+    payload = {
+        "total": len(reports),
+        "passed_count": sum(1 for r in reports if r["passed"]),
+        "failed_count": sum(1 for r in reports if not r["passed"]),
+        "results": reports,
+    }
+    text = json.dumps(payload, indent=2)
+    if args.report_out:
+        out_p = Path(args.report_out)
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(text + "\n", encoding="utf-8")
+    print(text)
+    return 0 if all_passed else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="aur-to-deb-get",
@@ -312,6 +414,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_delta.add_argument("--meta-gz", required=True, help="Path to fresh packages-meta-ext-v1.json.gz")
     p_delta.add_argument("--include-inactive", action="store_true", help="Include orphaned or out-of-date pkgbases")
     p_delta.set_defaults(func=cmd_delta_plan)
+
+    p_img = sub.add_parser("fetch-cloud-image", help="Download and SHA-256 verify Ubuntu 24.04 minimal cloud image")
+    p_img.add_argument("--out-dir", default="./data/images", help="Destination directory for cloud image cache")
+    p_img.set_defaults(func=cmd_fetch_cloud_image)
+
+    p_ver = sub.add_parser("verify-package", help="Run L1 -> L3 -> L4/L5 verification for TOML package file(s)")
+    p_ver.add_argument("--toml", required=True, help="Path to a package .toml file or catalog directory")
+    p_ver.add_argument("--ubuntu-lists", required=True, help="Path to GPG-verified Ubuntu Packages lists directory")
+    p_ver.add_argument("--noble-list", required=True, help="Path to Ubuntu noble.list sources file")
+    p_ver.add_argument("--cache-dir", default="./data/verify_cache", help="Cache directory for downloaded .deb and deps")
+    p_ver.add_argument("--backend", choices=["container", "kvm"], default="container", help="Isolated L4/L5 execution backend")
+    p_ver.add_argument("--cloud-image", default=None, help="Path to Ubuntu 24.04 cloud image (required for --backend kvm)")
+    p_ver.add_argument("--local-deb", default=None, help="Optional pre-downloaded target .deb file")
+    p_ver.add_argument("--prior-deb", default=None, help="Optional older version .deb to run L5 cross-version upgrade")
+    p_ver.add_argument("--container-image", default="ubuntu:24.04", help="Container image for L1/L3/container-L4")
+    p_ver.add_argument("--update-toml", action="store_true", help="Write updated verification status back to TOML file(s)")
+    p_ver.add_argument("--report-out", default=None, help="Optional JSON report output file path")
+    p_ver.set_defaults(func=cmd_verify_package)
 
     return parser
 

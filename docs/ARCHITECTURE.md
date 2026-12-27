@@ -102,10 +102,10 @@ Because `deb-get` loads package definitions via Bash `source`, `generate/deb_get
 
 | Level | Scope | Status |
 |---|---|---|
-| L0 | URL scheme, `.SRCINFO` syntax, package name & checksum format | Implemented (`extract` / `verify`) |
-| L1 | Range header probe, `!<arch>\n` magic, `dpkg-deb -f`, full digest check | Header/control done; full digest in v0.3 |
+| L0 | URL scheme, `.SRCINFO` syntax, package name & checksum format | Implemented (`extract` / `verify/policy.py`) |
+| L1 | Full HTTPS download, strong digest check, `!<arch>\n`, `dpkg-deb` script/unit audit | Implemented (`verify/l1_artifact.py`) |
 | L2 | Vendor identity, allowed domains/repos, cluster & blocklist policies | Implemented (`verify/policy.py`) |
-| L3 | Offline Ubuntu 24.04 container `apt-get -s install` resolution | Implemented & measured at full scale |
-| L4 | Isolated KVM VM clean install and `purge` verification | Planned for v0.3 |
-| L5 | Prior-version to new-version upgrade verification | Planned for v0.3 |
+| L3 | Offline Ubuntu 24.04 container `apt-get -s` & SHA-256 verified offline dep bundler | Implemented (`verify/l3_apt.py`) |
+| L4 | Ephemeral offline container or sandboxed QEMU/KVM clean install & `purge` | Implemented (`verify/l4_runner.py`) |
+| L5 | Prior-version to target-version upgrade & `purge` in isolated container or KVM VM | Implemented (`verify/l4_runner.py`, `verify/pipeline.py`) |
 | L6 | GUI startup and service residue checks | Planned for v0.5+ |

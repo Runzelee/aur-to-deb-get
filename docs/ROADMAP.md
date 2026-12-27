@@ -5,9 +5,9 @@
 | Release | Objective | Deliverables | Status |
 |---|---|---|---|
 | **v0.1** | Full-AUR survey & SQLite baseline | Zero-omission scan of 123,661 pkgbases, 3,756 URL probes, 2,758 offline APT simulations, 12-month commit frequency stats | Completed |
-| **v0.2** | Core conversion engine & schema contracts | Modular package layout, SQLite adapter, declarative TOML codec, static `.SRCINFO`/`.deb` inspection & deduplication, policy engine, hardened `deb-get` exporter, CLI & unit tests | Current |
-| **v0.3** | Automated L4/L5 VM verification | Full-file strong digest verification and offline QEMU/KVM install, upgrade, and purge regression runner on Ubuntu 24.04/26.04 | Next |
-| **v0.4** | Pilot external repository | Manually vet top 50-100 golden-tier packages and publish an experimental `deb-get` external repository tested end-to-end | Planned |
+| **v0.2** | Core conversion engine & schema contracts | Modular package layout, SQLite adapter, declarative TOML codec, static `.SRCINFO`/`.deb` inspection & deduplication, policy engine, hardened `deb-get` exporter, CLI & unit tests | Completed |
+| **v0.3** | Automated L1/L4/L5 isolated verification | Full-file strong digest verification, static maintainer-script/systemd audit, SHA-256 verified offline Ubuntu dependency bundler, dual-backend (`container` + `kvm`) install/upgrade/purge runner, TOML state persistence | Current |
+| **v0.4** | Pilot external repository | Manually vet top 50-100 golden-tier packages and publish an experimental `deb-get` external repository tested end-to-end | Next |
 | **v0.5** | Incremental sync & unattended updates | Scheduled delta detection via AUR `LastModified`/commit diffs, automatic verification & publish, anomaly circuit breaker for manual review | Planned |
 | **v1.0** | Public catalog & multi-arch expansion | Stable operations tracking human intervention per 1,000 packages/month; expand to Ubuntu 26.04 LTS, ARM64, and vendor APT repos | Future |
 

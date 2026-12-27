@@ -9,14 +9,7 @@ build/
 venv/
 
 # Runtime caches and large local scan datasets
-data/*.sqlite
-data/*.sqlite-wal
-data/*.sqlite-shm
-data/*.json.gz
-data/probes/
-data/ubuntu_lists/
-data/ubuntu_release/
-data/sim/
+data/
 out/
 tmp/
 .DS_Store

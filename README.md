@@ -59,6 +59,25 @@ aur-to-deb-get generate-repo \
 aur-to-deb-get validate-repo \
   --repo ./out/repository \
   --debget-manifest /path/to/deb-get/01-main/manifest
+
+# Run L1 (full digest + static audit) -> L3 (offline APT) -> L4 (clean install & purge)
+aur-to-deb-get verify-package \
+  --toml ./out/catalog/example.toml \
+  --ubuntu-lists /path/to/ubuntu_lists \
+  --noble-list /path/to/noble.list \
+  --backend container \
+  --update-toml
+
+# Optional: download Ubuntu 24.04 minimal cloud image and run L5 upgrade inside KVM VM
+aur-to-deb-get fetch-cloud-image --out-dir ./data/images
+aur-to-deb-get verify-package \
+  --toml ./out/catalog/example.toml \
+  --ubuntu-lists /path/to/ubuntu_lists \
+  --noble-list /path/to/noble.list \
+  --backend kvm \
+  --cloud-image ./data/images/ubuntu-24.04-minimal-cloudimg-amd64.img \
+  --prior-deb /path/to/example_old.deb \
+  --update-toml
 ```
 
 ## Documentation
