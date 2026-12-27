@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-27T11:27:21Z",
+  "generated_at_utc": "2026-12-27T11:31:18Z",
   "dry_run": false,
   "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
-  "catalog_count": 3,
-  "exported_repo_count": 3,
+  "catalog_count": 6,
+  "exported_repo_count": 6,
   "validation_passed": true,
   "validation_errors": [],
-  "unchanged_count": 0,
+  "unchanged_count": 3,
   "upgraded_count": 0,
   "onboarded_count": 3,
   "quarantined_count": 0,
@@ -14,16 +14,25 @@
   "upgraded": [],
   "onboarded": [
     {
-      "package": "openlogi",
-      "level": "L4"
+      "package": "iloader",
+      "pkgbase": "iloader-bin",
+      "version": "2.4.8",
+      "level": "L4",
+      "github_repo": "nab138/iloader"
     },
     {
-      "package": "opentubex",
-      "level": "L4"
+      "package": "hiddify",
+      "pkgbase": "hiddify-desktop-bin",
+      "version": "5.9.15+50915",
+      "level": "L4",
+      "github_repo": "hiddify/hiddify-app"
     },
     {
-      "package": "recomp-launcher",
-      "level": "L4"
+      "package": "concat",
+      "pkgbase": "concat-bin",
+      "version": "0.2.14",
+      "level": "L4",
+      "github_repo": "jub0t/concat"
     }
   ]
 }

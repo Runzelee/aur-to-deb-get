@@ -1,8 +1,128 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-27T11:27:21Z",
-  "package_count": 3,
+  "generated_at_utc": "2026-12-27T11:31:18Z",
+  "package_count": 6,
   "packages": [
+    {
+      "name": "concat",
+      "raw_name": "concat",
+      "architecture": "amd64",
+      "version": "0.2.14",
+      "pretty_name": "concat",
+      "summary": "Free and open-source CapCut replacement, a video editor with a Rust engine (upstream binary)",
+      "website": "https://github.com/jub0t/Concat",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "concat-bin",
+        "aur_version": "0.2.14-1",
+        "commit_hash": "fc61effccea9a2688c1805a042f615d155873a51",
+        "type": "deb",
+        "url": "https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-linux-x86_64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "jub0t/concat"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "919f78b2defc31f43ccf665010990ccb5f136836c2ef58bff02e657c62e7f9d2",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.346199,
+        "num_votes": 4,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-27T11:32:53Z"
+      }
+    },
+    {
+      "name": "hiddify",
+      "raw_name": "hiddify",
+      "architecture": "amd64",
+      "version": "5.9.15+50915",
+      "pretty_name": "hiddify",
+      "summary": "Multi-platform auto-proxy client supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH, and more. Open-source, secure, and ad-free.",
+      "website": "https://github.com/hiddify/hiddify-app",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "hiddify-desktop-bin",
+        "aur_version": "5.9.15-1",
+        "commit_hash": "d976292c495248d0ce9c4900f514081ad373f736",
+        "type": "deb",
+        "url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "hiddify/hiddify-app"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "f90762994b274e0b51c871739f4b6bc8ea7cda3139f897efc49e101fc5c00d77",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.529885,
+        "num_votes": 2,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-27T11:32:29Z"
+      }
+    },
+    {
+      "name": "iloader",
+      "raw_name": "iloader",
+      "architecture": "amd64",
+      "version": "2.4.8",
+      "pretty_name": "iloader",
+      "summary": "User friendly sideloader",
+      "website": "https://github.com/nab138/iloader",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "iloader-bin",
+        "aur_version": "2.4.8-1",
+        "commit_hash": "ddbd03c2495414cae087e2c29d961c57a41a13e0",
+        "type": "deb",
+        "url": "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-linux-amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "nab138/iloader"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "67768a7a487fbf4ed785e4129bb9c8aad73dc4829fab5701e033096119188532",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.656176,
+        "num_votes": 10,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-27T11:32:20Z"
+      }
+    },
     {
       "name": "openlogi",
       "raw_name": "openlogi",

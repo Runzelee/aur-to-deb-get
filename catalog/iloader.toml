@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "iloader"
+raw_name = "iloader"
+architecture = "amd64"
+version = "2.4.8"
+pretty_name = "iloader"
+summary = "User friendly sideloader"
+website = "https://github.com/nab138/iloader"
+
+[source]
+provider = "aur"
+pkgbase = "iloader-bin"
+aur_version = "2.4.8-1"
+commit_hash = "ddbd03c2495414cae087e2c29d961c57a41a13e0"
+type = "deb"
+url = "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-linux-amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "nab138/iloader"
+
+[checksum]
+algorithm = "sha256"
+value = "67768a7a487fbf4ed785e4129bb9c8aad73dc4829fab5701e033096119188532"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.656176
+num_votes = 10
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-27T11:32:20Z"

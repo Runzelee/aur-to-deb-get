@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='concat'
+WEBSITE='https://github.com/jub0t/Concat'
+SUMMARY='Free and open-source CapCut replacement, a video editor with a Rust engine (upstream binary)'
+URL='https://github.com/jub0t/Concat/releases/download/v0.2.14/Concat-0.2.14-linux-x86_64.deb'
+VERSION_PUBLISHED='0.2.14'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "919f78b2defc31f43ccf665010990ccb5f136836c2ef58bff02e657c62e7f9d2" ]] || return 1
+}
