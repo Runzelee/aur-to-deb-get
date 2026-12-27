@@ -13,6 +13,8 @@ import tempfile
 import time
 import urllib.request
 
+from .runtime import build_offline_container_cmd
+
 CLOUD_IMAGE_BASE_URL = "https://cloud-images.ubuntu.com/minimal/releases/noble/release"
 CLOUD_IMAGE_FILENAME = "ubuntu-24.04-minimal-cloudimg-amd64.img"
 USER_AGENT = "aur-to-deb-get/0.3 (l4-kvm-runner)"
@@ -289,9 +291,10 @@ def run_container_lifecycle(
     offline_deps_dir: Path,
     prior_deb: Path | None = None,
     container_image: str = "ubuntu:24.04",
+    container_runtime: str = "auto",
     timeout_sec: int = 300,
 ) -> LifecycleResult:
-    """Execute L4 or L5 install/upgrade/purge inside an ephemeral offline podman container."""
+    """Execute L4 or L5 install/upgrade/purge inside an ephemeral offline container."""
     t0 = time.monotonic()
     tmp_dir = Path(tempfile.mkdtemp(prefix="aur_l4_ctr_"))
     payload_dir = tmp_dir / "payload"
@@ -324,21 +327,15 @@ def run_container_lifecycle(
         script_path.write_text(script_text, encoding="utf-8")
 
         proc = subprocess.run(
-            [
-                "podman",
-                "run",
-                "--rm",
-                "--network",
-                "none",
-                "--http-proxy=false",
-                "-v",
-                f"{payload_dir}:/mnt:ro",
-                "-v",
-                f"{script_path}:/run/lifecycle.sh:ro",
-                container_image,
-                "bash",
-                "/run/lifecycle.sh",
-            ],
+            build_offline_container_cmd(
+                image=container_image,
+                mounts=[
+                    f"{payload_dir}:/mnt:ro",
+                    f"{script_path}:/run/lifecycle.sh:ro",
+                ],
+                command=["bash", "/run/lifecycle.sh"],
+                runtime=container_runtime,
+            ),
             capture_output=True,
             timeout=timeout_sec,
         )

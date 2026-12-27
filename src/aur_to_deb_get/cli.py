@@ -15,7 +15,12 @@ from .inspect import deduplicate_candidates
 from .models import PackageRecord, dump_package_toml, load_package_toml
 from .publish import validate_deb_get_repository
 from .store import SqliteStore
-from .sync import compute_delta, load_aur_meta_gz
+from .sync import (
+    compute_delta,
+    load_aur_meta_gz,
+    run_auto_sync_pipeline,
+    sync_all_reference_indices,
+)
 from .verify import (
     PolicyEngine,
     fetch_ubuntu_cloud_image,
@@ -287,6 +292,7 @@ def cmd_verify_package(args: argparse.Namespace) -> int:
             prior_deb_path=Path(args.prior_deb) if args.prior_deb else None,
             base_cloud_image=Path(args.cloud_image) if args.cloud_image else None,
             container_image=args.container_image,
+            container_runtime=args.container_runtime,
         )
         if args.update_toml:
             write_updated_toml(tf, rep.updated_record)
@@ -352,6 +358,48 @@ def cmd_verify_package(args: argparse.Namespace) -> int:
         out_p.write_text(text + "\n", encoding="utf-8")
     print(text)
     return 0 if all_passed else 1
+
+
+def cmd_sync_indices(args: argparse.Namespace) -> int:
+    res = sync_all_reference_indices(
+        Path(args.work_dir),
+        ubuntu_keyring=Path(args.ubuntu_keyring) if args.ubuntu_keyring else None,
+    )
+    print(
+        json.dumps(
+            {
+                "ubuntu_lists_dir": str(res.ubuntu_lists_dir.resolve()),
+                "noble_list_path": str(res.noble_list_path.resolve()),
+                "debget_manifest_path": str(res.debget_manifest_path.resolve()),
+                "aur_meta_gz_path": str(res.aur_meta_gz_path.resolve()),
+                "ubuntu_package_count": res.ubuntu_package_count,
+                "debget_enabled_count": res.debget_enabled_count,
+                "debget_retired_count": res.debget_retired_count,
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def cmd_auto_sync(args: argparse.Namespace) -> int:
+    res = run_auto_sync_pipeline(
+        catalog_dir=Path(args.catalog),
+        repo_dir=Path(args.repo),
+        reports_dir=Path(args.reports),
+        policies_dir=Path(args.policies),
+        work_dir=Path(args.work_dir),
+        repo_url=args.repo_url,
+        ubuntu_keyring=Path(args.ubuntu_keyring) if args.ubuntu_keyring else None,
+        reuse_ubuntu_lists=Path(args.ubuntu_lists) if args.ubuntu_lists else None,
+        reuse_noble_list=Path(args.noble_list) if args.noble_list else None,
+        max_new_override=args.max_new,
+        scan_top_override=args.scan_top,
+        container_runtime=args.container_runtime,
+        dry_run=args.dry_run,
+    )
+    print(json.dumps(res, indent=2))
+    return 0 if res["validation_passed"] else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -429,9 +477,41 @@ def build_parser() -> argparse.ArgumentParser:
     p_ver.add_argument("--local-deb", default=None, help="Optional pre-downloaded target .deb file")
     p_ver.add_argument("--prior-deb", default=None, help="Optional older version .deb to run L5 cross-version upgrade")
     p_ver.add_argument("--container-image", default="ubuntu:24.04", help="Container image for L1/L3/container-L4")
+    p_ver.add_argument(
+        "--container-runtime",
+        choices=["auto", "podman", "docker"],
+        default="auto",
+        help="Container runtime for offline L1/L3/L4 execution",
+    )
     p_ver.add_argument("--update-toml", action="store_true", help="Write updated verification status back to TOML file(s)")
     p_ver.add_argument("--report-out", default=None, help="Optional JSON report output file path")
     p_ver.set_defaults(func=cmd_verify_package)
+
+    p_idx = sub.add_parser("sync-indices", help="Download and GPG-verify Ubuntu 24.04, deb-get, and AUR indices")
+    p_idx.add_argument("--work-dir", default="./data/online", help="Working cache directory for synced indices")
+    p_idx.add_argument("--ubuntu-keyring", default=None, help="Path to Ubuntu archive GPG keyring")
+    p_idx.set_defaults(func=cmd_sync_indices)
+
+    p_auto = sub.add_parser("auto-sync", help="Run unattended sync, auto-upgrade, auto-onboarding, and repo rebuild")
+    p_auto.add_argument("--catalog", default="./catalog", help="Declarative TOML catalog directory")
+    p_auto.add_argument("--repo", default="./repository", help="Generated deb-get external repository directory")
+    p_auto.add_argument("--reports", default="./reports", help="Output directory for status and quarantine JSON")
+    p_auto.add_argument("--policies", default="./policies", help="Policies directory")
+    p_auto.add_argument("--work-dir", default="./data/auto_sync", help="Temporary working cache directory")
+    p_auto.add_argument("--repo-url", required=True, help="Public HTTPS base URL for generated deb-get repository")
+    p_auto.add_argument("--ubuntu-keyring", default=None, help="Optional Ubuntu archive GPG keyring path")
+    p_auto.add_argument("--ubuntu-lists", default=None, help="Optional pre-verified Ubuntu lists directory to reuse")
+    p_auto.add_argument("--noble-list", default=None, help="Optional pre-verified Ubuntu noble.list file to reuse")
+    p_auto.add_argument("--max-new", type=int, default=None, help="Override max newly onboarded packages per run")
+    p_auto.add_argument("--scan-top", type=int, default=None, help="Override top active AUR pkgbases scanned")
+    p_auto.add_argument(
+        "--container-runtime",
+        choices=["auto", "podman", "docker"],
+        default="auto",
+        help="Container runtime (auto prefers podman, falls back to docker)",
+    )
+    p_auto.add_argument("--dry-run", action="store_true", help="Verify changes without writing catalog or repository")
+    p_auto.set_defaults(func=cmd_auto_sync)
 
     return parser
 

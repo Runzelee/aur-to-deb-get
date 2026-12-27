@@ -1,0 +1,126 @@
+name: Auto Sync and Publish
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      max_new:
+        description: "Maximum newly auto-approved packages in this run"
+        required: false
+        default: "10"
+        type: string
+      scan_top:
+        description: "Top active AUR pkgbases to scan for new golden candidates"
+        required: false
+        default: "1500"
+        type: string
+      dry_run:
+        description: "Verify candidates without committing repository updates"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-sync
+  cancel-in-progress: false
+
+jobs:
+  auto-sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install aur-to-deb-get
+        run: python3 -m pip install -e .
+
+      - name: Pull clean Ubuntu 24.04 container image for offline verification
+        run: docker pull ubuntu:24.04
+
+      - name: Run unattended auto-sync, L1/L3/L4/L5 verification, and repo validation
+        id: sync
+        env:
+          MAX_NEW: ${{ inputs.max_new || '10' }}
+          SCAN_TOP: ${{ inputs.scan_top || '1500' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ "${DRY_RUN}" = "true" ]; then
+            EXTRA_ARGS+=(--dry-run)
+          fi
+          aur-to-deb-get auto-sync \
+            --catalog ./catalog \
+            --repo ./repository \
+            --reports ./reports \
+            --policies ./policies \
+            --work-dir "${RUNNER_TEMP}/aur_sync" \
+            --repo-url "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/repository" \
+            --ubuntu-keyring /usr/share/keyrings/ubuntu-archive-keyring.gpg \
+            --max-new "${MAX_NEW}" \
+            --scan-top "${SCAN_TOP}" \
+            --container-runtime docker \
+            "${EXTRA_ARGS[@]}" | tee "${RUNNER_TEMP}/sync_result.json"
+
+      - name: Write GitHub Actions Job Summary
+        if: always() && hashFiles(format('{0}/sync_result.json', runner.temp)) != ''
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          res = json.loads(Path(os.environ["RUNNER_TEMP"], "sync_result.json").read_text())
+          lines = [
+              "## aur-to-deb-get Auto-Sync Summary",
+              "",
+              f"- **Timestamp (UTC)**: `{res.get('generated_at_utc')}`",
+              f"- **Dry Run**: `{res.get('dry_run')}`",
+              f"- **Catalog Packages**: **{res.get('catalog_count')}**",
+              f"- **Exported Repository Packages**: **{res.get('exported_repo_count')}**",
+              f"- **Pre-Publish Validation**: `{'PASS' if res.get('validation_passed') else 'FAIL'}`",
+              f"- **Upgraded**: {res.get('upgraded_count')} | **Onboarded**: {res.get('onboarded_count')} | **Unchanged**: {res.get('unchanged_count')} | **Quarantined**: {res.get('quarantined_count')}",
+              "",
+          ]
+          if res.get("upgraded"):
+              lines.append("### Upgraded Packages")
+              for u in res["upgraded"]:
+                  lines.append(f"- `{u['package']}`: `{u['old_version']}` -> `{u['new_version']}` (`{u['level']}`)")
+              lines.append("")
+          if res.get("onboarded"):
+              lines.append("### Newly Auto-Approved Packages")
+              for n in res["onboarded"]:
+                  lines.append(f"- `{n['package']}` `{n['version']}` (`{n['level']}`, `{n['github_repo']}`)")
+              lines.append("")
+          if res.get("retired_overlap_removed"):
+              lines.append("### Removed Due to Upstream Coverage (deb-get/Ubuntu)")
+              lines.append("- " + ", ".join(f"`{p}`" for p in res["retired_overlap_removed"]))
+              lines.append("")
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit and push updated catalog and repository
+        if: inputs.dry_run != true
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog repository reports
+          if git diff --cached --quiet; then
+            echo "No catalog or repository changes to commit."
+            exit 0
+          fi
+          MSG=$(python3 -c 'import json, os; r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "sync_result.json"))); print(f"chore(repo): auto-sync catalog ({r[\"catalog_count\"]} pkgs, +{r[\"onboarded_count\"]} new, {r[\"upgraded_count\"]} upgraded)")')
+          git commit -m "$MSG"
+          git push origin HEAD:main

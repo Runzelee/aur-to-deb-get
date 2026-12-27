@@ -18,6 +18,7 @@ from .l4_runner import (
 )
 from .pipeline import PackageVerificationReport, verify_package_lifecycle, write_updated_toml
 from .policy import GlobalPolicy, PolicyEngine, VendorPolicy
+from .runtime import build_offline_container_cmd, detect_container_runtime
 
 __all__ = [
     "AptSimulationResult",
@@ -30,7 +31,9 @@ __all__ = [
     "VendorPolicy",
     "build_guest_lifecycle_script",
     "build_index_sha256_map",
+    "build_offline_container_cmd",
     "compute_file_digest",
+    "detect_container_runtime",
     "fetch_ubuntu_cloud_image",
     "parse_lifecycle_output",
     "prepare_offline_dep_repo",

@@ -1,0 +1,29 @@
+{
+  "generated_at_utc": "2026-12-27T11:27:21Z",
+  "dry_run": false,
+  "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
+  "catalog_count": 3,
+  "exported_repo_count": 3,
+  "validation_passed": true,
+  "validation_errors": [],
+  "unchanged_count": 0,
+  "upgraded_count": 0,
+  "onboarded_count": 3,
+  "quarantined_count": 0,
+  "retired_overlap_removed": [],
+  "upgraded": [],
+  "onboarded": [
+    {
+      "package": "openlogi",
+      "level": "L4"
+    },
+    {
+      "package": "opentubex",
+      "level": "L4"
+    },
+    {
+      "package": "recomp-launcher",
+      "level": "L4"
+    }
+  ]
+}

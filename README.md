@@ -1,10 +1,33 @@
 # aur-to-deb-get
 
-**Automated cross-distribution software metadata sync engine** that extracts vendor-provided native `.deb` packages tracked by the Arch User Repository (AUR) and exports declarative TOML/JSON catalogs and `deb-get` external repositories for Ubuntu and Debian users.
+**Automated cross-distribution software metadata sync engine** that extracts vendor-provided native `.deb` packages tracked by the Arch User Repository (AUR), verifies them in offline Ubuntu 24.04 containers, and continuously publishes a `deb-get` external repository and declarative JSON/TOML catalog via GitHub Actions.
+
+## Using the External `deb-get` Repository (Ubuntu 24.04 LTS `amd64`)
+
+Add the external repository with priority `50` (lower priority than `99-local.d`, never overriding official `01-main` packages):
+
+```bash
+echo 'https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository' \
+  | sudo tee /etc/deb-get/50-aur-to-deb-get.repo
+
+deb-get update
+deb-get list
+deb-get install <package-name>
+deb-get upgrade
+```
+
+> **Notice**: Only packages that pass automated L1 strong-checksum verification, L3 Ubuntu 24.04 APT resolution, and L4/L5 isolated clean-install/upgrade/purge verification are published to `repository/`. Every generated package file enforces a `post_download()` strong cryptographic digest check before `apt` installation.
+
+## Automated Daily Pipeline (GitHub Actions)
+
+The repository runs `.github/workflows/auto-sync.yml` daily (and via `workflow_dispatch`):
+
+1. **Upstream Sync**: Fetches GPG-verified Ubuntu 24.04 (`noble`/`noble-updates`/`noble-security`) indices, latest official `deb-get` `01-main/manifest`, and latest AUR metadata + `.SRCINFO` files via the official read-only Git mirror.
+2. **Drift-Guarded Auto-Upgrade**: Checks all admitted packages in `catalog/`. If an upstream release changes without `pkgbase`, domain, GitHub repo, package name, or architecture drift, it automatically verifies L1 + L3 + L5/L4 in offline Docker containers and publishes the new version. Any drift or failure leaves the last verified version untouched and records the anomaly in `reports/quarantine.json`.
+3. **Guarded Auto-Onboarding**: Gradually onboards new high-popularity GitHub Releases packages with strong checksums, clean lowercase Debian package names, zero `deb-get`/Ubuntu overlap, no unreviewed systemd services, and passing L1 + L3 + L4 verification.
+4. **Pre-Publish Audit**: Regenerates `repository/manifest`, `repository/packages/*`, and `repository/index.json`, then runs `aur-to-deb-get validate-repo` (`LC_ALL=C` manifest order, zero `01-main` override, strict single-quoted template grammar, `bash -n`) before committing to `main`.
 
 ## Baseline Full-AUR Survey (2026-12-26)
-
-Before formal project kickoff, a zero-omission scan of all **123,661** AUR package bases (`131,669` packages) was executed against Ubuntu 24.04 LTS `amd64`:
 
 | Metric | Measured Result |
 |---|---:|
@@ -14,71 +37,20 @@ Before formal project kickoff, a zero-omission scan of all **123,661** AUR packa
 | Potential new unique `amd64`/`all` packages (excluding `deb-get` 992 & Ubuntu 24.04 90,409) | **2,532** valid non-empty package names |
 | Passed offline Ubuntu 24.04 `apt-get -s install` simulation | **2,226 / 2,532 (87.91%)** |
 | Golden tier (GitHub Releases + strong checksum + APT simulation passed) | **1,443** unique package names |
-| Median / mean commits in last 12 months (APT-passing new packages) | **3.0 / yr** / 10.48 / yr |
 
-## Core Principles
-
-1. **No repackaging**: Version 1 strictly targets vendor-native `.deb` binaries and GitHub Releases `.deb` assets.
-2. **No binary hosting**: Only metadata and upstream HTTPS links are synced; clients download directly from upstream and verify strong hashes.
-3. **Never execute `PKGBUILD`**: Only `.SRCINFO` files and `.deb` control metadata are statically parsed.
-4. **Deterministic pipeline**: Routine sync, extraction, verification, and generation require no LLM involvement.
-5. **Native APT/dpkg compatibility**: Never alter native APT behavior or override official `deb-get` (`01-main`) definitions.
-6. **Client-agnostic intermediate format**: Core catalog state lives in SQLite and declarative TOML; client formats (`deb-get`, JSON API, etc.) are pure exporters.
-
-## Quick Start
-
-### Install for Development
+## Local Development
 
 ```bash
 python3 -m pip install -e ".[dev]"
-pytest
+pytest -v
 ```
 
-### CLI Examples
+### Key CLI Subcommands
 
-```bash
-# Inspect SQLite scan database and policy tier summary
-aur-to-deb-get stats --db /path/to/aur_fullscan.sqlite --policies ./policies
-
-# Export golden-tier candidates (GitHub Releases + strong checksum + APT passed) to TOML
-aur-to-deb-get export-toml \
-  --db /path/to/aur_fullscan.sqlite \
-  --policies ./policies \
-  --out ./out/catalog \
-  --tier golden \
-  --limit 50
-
-# Generate a deb-get external repository (with strict post_download strong-hash checks)
-aur-to-deb-get generate-repo \
-  --catalog ./out/catalog \
-  --out ./out/repository \
-  --repo-url "https://raw.githubusercontent.com/<org>/aur-to-deb-get/main/repository" \
-  --debget-manifest /path/to/deb-get/01-main/manifest
-
-# Run pre-publish safety, manifest ordering, and override-guard validation
-aur-to-deb-get validate-repo \
-  --repo ./out/repository \
-  --debget-manifest /path/to/deb-get/01-main/manifest
-
-# Run L1 (full digest + static audit) -> L3 (offline APT) -> L4 (clean install & purge)
-aur-to-deb-get verify-package \
-  --toml ./out/catalog/example.toml \
-  --ubuntu-lists /path/to/ubuntu_lists \
-  --noble-list /path/to/noble.list \
-  --backend container \
-  --update-toml
-
-# Optional: download Ubuntu 24.04 minimal cloud image and run L5 upgrade inside KVM VM
-aur-to-deb-get fetch-cloud-image --out-dir ./data/images
-aur-to-deb-get verify-package \
-  --toml ./out/catalog/example.toml \
-  --ubuntu-lists /path/to/ubuntu_lists \
-  --noble-list /path/to/noble.list \
-  --backend kvm \
-  --cloud-image ./data/images/ubuntu-24.04-minimal-cloudimg-amd64.img \
-  --prior-deb /path/to/example_old.deb \
-  --update-toml
-```
+- `aur-to-deb-get auto-sync`: Full unattended sync, upgrade, onboarding, repo rebuild, and audit.
+- `aur-to-deb-get verify-package`: Run L1 -> L3 -> L4/L5 verification (`--backend container|kvm`).
+- `aur-to-deb-get validate-repo`: Audit generated `repository/` integrity and Bash safety.
+- `aur-to-deb-get stats` / `export-toml` / `generate-repo` / `export-json`: Offline SQLite/TOML workflows.
 
 ## Documentation
 

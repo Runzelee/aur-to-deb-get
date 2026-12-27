@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='openlogi'
+WEBSITE='https://github.com/AprilNEA/OpenLogi'
+SUMMARY='A native, local-first alternative to Logitech Options+'
+URL='https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb'
+VERSION_PUBLISHED='0.9.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "a53d485ba25db1dc71c3d49f82eee0ce9ba8b449f05a50f110895b310ef2cefb" ]] || return 1
+}

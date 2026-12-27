@@ -41,6 +41,7 @@ def verify_package_lifecycle(
     prior_deb_path: Path | None = None,
     base_cloud_image: Path | None = None,
     container_image: str = "ubuntu:24.04",
+    container_runtime: str = "auto",
     require_strong_checksum: bool = True,
 ) -> PackageVerificationReport:
     """Run L1 (download+hash+static audit) -> L3 (APT dry-run+offline deps) -> L4/L5 lifecycle."""
@@ -65,6 +66,7 @@ def verify_package_lifecycle(
         local_deb_path=local_deb_path,
         require_strong_checksum=require_strong_checksum,
         container_image=container_image,
+        container_runtime=container_runtime,
     )
     warnings.extend(l1.warnings)
     if not l1.passed or l1.deb_path is None:
@@ -104,6 +106,7 @@ def verify_package_lifecycle(
         ubuntu_lists_dir=ubuntu_lists_dir,
         noble_list_path=noble_list_path,
         container_image=container_image,
+        container_runtime=container_runtime,
     )
     if not l3_target.passed:
         errors.append(l3_target.error or "l3_simulation_failed")
@@ -139,6 +142,7 @@ def verify_package_lifecycle(
             ubuntu_lists_dir=ubuntu_lists_dir,
             noble_list_path=noble_list_path,
             container_image=container_image,
+            container_runtime=container_runtime,
         )
         if not l3_prior.passed:
             errors.append(f"l3_prior_failed:{l3_prior.error}")
@@ -184,6 +188,7 @@ def verify_package_lifecycle(
                 offline_deps_dir=bundle.deps_dir,
                 prior_deb=prior_deb_path,
                 container_image=container_image,
+                container_runtime=container_runtime,
             )
         else:
             assert base_cloud_image is not None

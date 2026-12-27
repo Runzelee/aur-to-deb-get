@@ -1,4 +1,4 @@
-# Global admission policy configuration (v0.2)
+# Global admission and unattended auto-approval policy configuration (v0.5)
 
 [defaults]
 # Require HTTPS download URLs; reject plaintext HTTP
@@ -28,3 +28,23 @@ reject_uppercase_package_by_default = false
 require_apt_simulation = true
 # Golden tier requires GitHub Releases hosting
 golden_require_github_release = true
+
+[auto_approve]
+# Enable unattended auto-approval for qualifying GitHub Releases packages on Actions
+enabled = true
+# Maximum number of newly onboarded packages per scheduled run
+max_new_per_run = 10
+# Maximum .deb artifact size (MiB) eligible for automatic runner verification
+max_artifact_mb = 150
+# Number of top-popularity active AUR pkgbases scanned for new candidates per run
+scan_top_pkgbases = 1500
+# Restrict automatic onboarding to GitHub Releases with strong checksums
+require_github_release = true
+require_strong_checksum = true
+# Require clean lowercase Debian package names and exclude deb-get retired names
+disallow_uppercase_package = true
+disallow_retired_in_debget = true
+# Require manual review before onboarding packages that install systemd units
+disallow_new_systemd_units = true
+# Quarantine an existing package upgrade if it suddenly adds maintainer scripts
+block_on_new_maintainer_scripts = true

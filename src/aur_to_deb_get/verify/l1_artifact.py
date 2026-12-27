@@ -12,6 +12,7 @@ import urllib.request
 
 from ..inspect import DebControlMeta, parse_ar_header, parse_deb_control
 from ..models import CHECKSUM_HEX_LENGTHS, STRONG_CHECKSUM_ALGOS, PackageRecord
+from .runtime import build_offline_container_cmd
 
 USER_AGENT = "aur-to-deb-get/0.3 (l1-artifact-verifier)"
 MAX_DOWNLOAD_BYTES = 2 * 1024 * 1024 * 1024  # 2 GiB safety cap
@@ -115,6 +116,7 @@ def inspect_deb_in_container(
     deb_path: Path,
     *,
     container_image: str = "ubuntu:24.04",
+    container_runtime: str = "auto",
 ) -> tuple[DebControlMeta, tuple[str, ...], tuple[str, ...]]:
     """Inspect .deb control, maintainer scripts, and systemd units inside an offline container."""
     deb_abs = deb_path.resolve()
@@ -128,20 +130,12 @@ def inspect_deb_in_container(
         "dpkg-deb -c /target.deb | awk '{print $6}'\n"
     )
     proc = subprocess.run(
-        [
-            "podman",
-            "run",
-            "--rm",
-            "--network",
-            "none",
-            "--http-proxy=false",
-            "-v",
-            f"{deb_abs}:/target.deb:ro",
-            container_image,
-            "bash",
-            "-c",
-            script,
-        ],
+        build_offline_container_cmd(
+            image=container_image,
+            mounts=[f"{deb_abs}:/target.deb:ro"],
+            command=["bash", "-c", script],
+            runtime=container_runtime,
+        ),
         capture_output=True,
         timeout=120,
     )
@@ -178,6 +172,7 @@ def verify_l1_artifact(
     local_deb_path: Path | None = None,
     require_strong_checksum: bool = True,
     container_image: str = "ubuntu:24.04",
+    container_runtime: str = "auto",
 ) -> ArtifactInspection:
     """Execute full L1 verification against a PackageRecord (download, hash, ar/dpkg-deb audit)."""
     errors: list[str] = []
@@ -279,7 +274,11 @@ def verify_l1_artifact(
 
     if ar_summary.is_valid_ar:
         try:
-            control, scripts, units = inspect_deb_in_container(deb_path, container_image=container_image)
+            control, scripts, units = inspect_deb_in_container(
+                deb_path,
+                container_image=container_image,
+                container_runtime=container_runtime,
+            )
         except Exception as exc:
             errors.append(f"dpkg_inspect_failed: {exc}")
 

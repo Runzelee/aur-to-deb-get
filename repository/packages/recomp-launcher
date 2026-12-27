@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='recomp-launcher'
+WEBSITE='https://github.com/elripalda/RecompLauncher'
+SUMMARY='Finds, installs, updates and starts recompiled and decompiled PC games (upstream binary)'
+URL='https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_amd64.deb'
+VERSION_PUBLISHED='0.95.0-beta.2'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "c4820fe7f49ab39c790928e0471a4ef90053155a0820bbe84ab8a9f7ded88705" ]] || return 1
+}

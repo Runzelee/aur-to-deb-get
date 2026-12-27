@@ -13,6 +13,8 @@ import tempfile
 import urllib.parse
 import urllib.request
 
+from .runtime import build_offline_container_cmd
+
 DEFAULT_UBUNTU_MIRRORS: tuple[str, ...] = (
     "https://archive.ubuntu.com/ubuntu/",
     "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/",
@@ -72,6 +74,7 @@ def simulate_deb_in_container(
     noble_list_path: Path,
     extra_packages: tuple[str, ...] = (),
     container_image: str = "ubuntu:24.04",
+    container_runtime: str = "auto",
 ) -> AptSimulationResult:
     """Run offline apt-get -s and --print-uris for one or more local .deb files."""
     if not deb_paths:
@@ -91,37 +94,30 @@ def simulate_deb_in_container(
             shutil.copy2(p, dst)
             container_deb_args.append(f"/data/{link_name}")
 
-        cmd_base = [
-            "podman",
-            "run",
-            "--rm",
-            "--network",
-            "none",
-            "--http-proxy=false",
-            "-v",
+        mounts = [
             f"{ubuntu_lists_dir.resolve()}:/var/lib/apt/lists:ro",
-            "-v",
             f"{noble_list_path.resolve()}:/etc/apt/sources.list:ro",
-            "-v",
             f"{empty_dir}:/etc/apt/sources.list.d:ro",
-            "-v",
             f"{data_dir}:/data:ro",
-            container_image,
         ]
 
         # 1. Dry-run simulation check
         sim_proc = subprocess.run(
-            [
-                *cmd_base,
-                "apt-get",
-                "-o",
-                "Acquire::Languages=none",
-                "--no-install-recommends",
-                "-s",
-                "install",
-                *extra_packages,
-                *container_deb_args,
-            ],
+            build_offline_container_cmd(
+                image=container_image,
+                mounts=mounts,
+                command=[
+                    "apt-get",
+                    "-o",
+                    "Acquire::Languages=none",
+                    "--no-install-recommends",
+                    "-s",
+                    "install",
+                    *extra_packages,
+                    *container_deb_args,
+                ],
+                runtime=container_runtime,
+            ),
             capture_output=True,
             timeout=120,
         )
@@ -153,18 +149,22 @@ def simulate_deb_in_container(
 
         # 2. Extract exact Ubuntu archive URIs needed for offline installation
         uri_proc = subprocess.run(
-            [
-                *cmd_base,
-                "apt-get",
-                "-o",
-                "Acquire::Languages=none",
-                "--no-install-recommends",
-                "--print-uris",
-                "-y",
-                "install",
-                *extra_packages,
-                *container_deb_args,
-            ],
+            build_offline_container_cmd(
+                image=container_image,
+                mounts=mounts,
+                command=[
+                    "apt-get",
+                    "-o",
+                    "Acquire::Languages=none",
+                    "--no-install-recommends",
+                    "--print-uris",
+                    "-y",
+                    "install",
+                    *extra_packages,
+                    *container_deb_args,
+                ],
+                runtime=container_runtime,
+            ),
             capture_output=True,
             timeout=120,
         )
