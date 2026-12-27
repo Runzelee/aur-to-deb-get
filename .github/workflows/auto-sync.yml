@@ -76,12 +76,15 @@ jobs:
             "${EXTRA_ARGS[@]}" | tee "${RUNNER_TEMP}/sync_result.json"
 
       - name: Write GitHub Actions Job Summary
-        if: always() && hashFiles(format('{0}/sync_result.json', runner.temp)) != ''
+        if: always()
         run: |
           python3 - <<'PY'
-          import json, os
+          import json, os, sys
           from pathlib import Path
-          res = json.loads(Path(os.environ["RUNNER_TEMP"], "sync_result.json").read_text())
+          p = Path(os.environ["RUNNER_TEMP"], "sync_result.json")
+          if not p.is_file():
+              sys.exit(0)
+          res = json.loads(p.read_text(encoding="utf-8"))
           lines = [
               "## aur-to-deb-get Auto-Sync Summary",
               "",
@@ -121,6 +124,15 @@ jobs:
             echo "No catalog or repository changes to commit."
             exit 0
           fi
-          MSG=$(python3 -c 'import json, os; r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "sync_result.json"))); print(f"chore(repo): auto-sync catalog ({r[\"catalog_count\"]} pkgs, +{r[\"onboarded_count\"]} new, {r[\"upgraded_count\"]} upgraded)")')
+          MSG=$(python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path(os.environ["RUNNER_TEMP"], "sync_result.json").read_text(encoding="utf-8"))
+          print(
+              f"chore(repo): auto-sync catalog ({r['catalog_count']} pkgs, "
+              f"+{r['onboarded_count']} new, {r['upgraded_count']} upgraded)"
+          )
+          PY
+          )
           git commit -m "$MSG"
           git push origin HEAD:main
