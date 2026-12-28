@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='deadlock-mod-manager'
+WEBSITE='https://github.com/deadlock-mod-manager/deadlock-mod-manager'
+SUMMARY='A mod manager for the Valve game Deadlock (binary)'
+URL='https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/download/v2.3.0/Deadlock.Mod.Manager_2.3.0_amd64.deb'
+VERSION_PUBLISHED='2.3.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "2cfe40a6ef57ebb306a78e7458dad6c7d2021ce7753631f8d8985e8691591f94" ]] || return 1
+}

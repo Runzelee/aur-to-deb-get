@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "winboat"
+raw_name = "winboat"
+architecture = "amd64"
+version = "0.9.2"
+pretty_name = "winboat"
+summary = "Run Windows apps on Linux with seamless integration"
+website = "https://www.winboat.app"
+
+[source]
+provider = "aur"
+pkgbase = "winboat-bin"
+aur_version = "0.9.2-1"
+commit_hash = "a686a0f8604aa55b5ddafa08a74c61b5c0403388"
+type = "deb"
+url = "https://github.com/TibixDev/winboat/releases/download/v0.9.2/winboat-0.9.2-amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "tibixdev/winboat"
+
+[checksum]
+algorithm = "sha256"
+value = "c01bfbabef6c1c57895dfb3165d4ca7c6912d2f63c67f61b2c2dd3e69449f0ba"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.019833
+num_votes = 34
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:45:37Z"

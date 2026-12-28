@@ -1,4 +1,12 @@
 {
-  "updated_at_utc": "2026-12-27T11:31:18Z",
-  "items": []
+  "updated_at_utc": "2026-12-28T10:43:48Z",
+  "items": [
+    {
+      "package": "concat",
+      "pkgbase": "concat-bin",
+      "action": "upgrade_size_exceeded",
+      "reason": "size=161390806 > 157286400",
+      "kept_version": "0.2.14"
+    }
+  ]
 }

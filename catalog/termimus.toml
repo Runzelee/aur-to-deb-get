@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "termimus"
+raw_name = "termimus"
+architecture = "amd64"
+version = "0.10.0"
+pretty_name = "termimus"
+summary = "Self-hosted SSH & Server Manager desktop app (Termius alternative built with Tauri + React)"
+website = "https://github.com/termimus/termimus-ssh"
+
+[source]
+provider = "aur"
+pkgbase = "termimus-ssh-bin"
+aur_version = "0.10.0-1"
+commit_hash = "f01f65b1b496127e7f3e1483f9d816107fc4574b"
+type = "deb"
+url = "https://github.com/termimus/termimus-ssh/releases/download/v0.10.0/Termimus_0.10.0_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "termimus/termimus-ssh"
+
+[checksum]
+algorithm = "sha256"
+value = "047acb95559f141c004019f5ecd1660f1706a7cd7bfcacc12597b31d8b7ddb41"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.954045
+num_votes = 2
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:47:29Z"

@@ -1,38 +1,95 @@
 {
-  "generated_at_utc": "2026-12-27T11:31:18Z",
+  "generated_at_utc": "2026-12-28T10:43:48Z",
   "dry_run": false,
   "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
-  "catalog_count": 6,
-  "exported_repo_count": 6,
+  "catalog_count": 16,
+  "exported_repo_count": 16,
   "validation_passed": true,
   "validation_errors": [],
-  "unchanged_count": 3,
-  "upgraded_count": 0,
-  "onboarded_count": 3,
-  "quarantined_count": 0,
+  "unchanged_count": 4,
+  "upgraded_count": 1,
+  "onboarded_count": 10,
+  "quarantined_count": 1,
   "retired_overlap_removed": [],
-  "upgraded": [],
+  "upgraded": [
+    {
+      "package": "recomp-launcher",
+      "pkgbase": "recomplauncher-bin",
+      "old_version": "0.95.0-beta.2",
+      "new_version": "0.95.0-beta.3",
+      "level": "L5"
+    }
+  ],
   "onboarded": [
     {
-      "package": "iloader",
-      "pkgbase": "iloader-bin",
-      "version": "2.4.8",
+      "package": "winboat",
+      "pkgbase": "winboat-bin",
+      "version": "0.9.2",
       "level": "L4",
-      "github_repo": "nab138/iloader"
+      "github_repo": "tibixdev/winboat"
     },
     {
-      "package": "hiddify",
-      "pkgbase": "hiddify-desktop-bin",
-      "version": "5.9.15+50915",
+      "package": "compress-pdf",
+      "pkgbase": "compress-pdf-bin",
+      "version": "3.0.0",
       "level": "L4",
-      "github_repo": "hiddify/hiddify-app"
+      "github_repo": "itsfoss/compress-pdf"
     },
     {
-      "package": "concat",
-      "pkgbase": "concat-bin",
-      "version": "0.2.14",
+      "package": "freehand-desktop",
+      "pkgbase": "freehand-desktop-bin",
+      "version": "0.1.6",
       "level": "L4",
-      "github_repo": "jub0t/concat"
+      "github_repo": "microsoft/freehand"
+    },
+    {
+      "package": "rosier",
+      "pkgbase": "rosier-bin",
+      "version": "0.23.1",
+      "level": "L4",
+      "github_repo": "nao1215/rosier"
+    },
+    {
+      "package": "viewrs",
+      "pkgbase": "viewrs-bin",
+      "version": "0.2.37",
+      "level": "L4",
+      "github_repo": "pandajs404/viewrs"
+    },
+    {
+      "package": "termimus",
+      "pkgbase": "termimus-ssh-bin",
+      "version": "0.10.0",
+      "level": "L4",
+      "github_repo": "termimus/termimus-ssh"
+    },
+    {
+      "package": "vrcx-0",
+      "pkgbase": "vrcx-0-bin",
+      "version": "2.38.0",
+      "level": "L4",
+      "github_repo": "map1en/vrcx-0"
+    },
+    {
+      "package": "armbian-imager",
+      "pkgbase": "armbian-imager-bin",
+      "version": "2.5.1",
+      "level": "L4",
+      "github_repo": "armbian/imager"
+    },
+    {
+      "package": "deadlock-mod-manager",
+      "pkgbase": "deadlock-modmanager-bin",
+      "version": "2.3.0",
+      "level": "L4",
+      "github_repo": "deadlock-mod-manager/deadlock-mod-manager"
+    },
+    {
+      "package": "music-assistant",
+      "pkgbase": "music-assistant-desktop-bin",
+      "version": "0.8.2",
+      "level": "L4",
+      "github_repo": "music-assistant/desktop-app"
     }
   ]
 }

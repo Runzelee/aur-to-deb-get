@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='freehand-desktop'
+WEBSITE='https://github.com/microsoft/freehand'
+SUMMARY='Official FreeHand AI desktop app from Microsoft'
+URL='https://github.com/microsoft/freehand/releases/download/v0.1.6/freehand-desktop_0.1.6_amd64.deb'
+VERSION_PUBLISHED='0.1.6'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "e9d66b27428a633c8f01f8656067b5da391be6b74efc581910f4dcd134557a79" ]] || return 1
+}

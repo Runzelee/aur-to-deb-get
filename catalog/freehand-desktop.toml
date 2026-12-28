@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "freehand-desktop"
+raw_name = "freehand-desktop"
+architecture = "amd64"
+version = "0.1.6"
+pretty_name = "freehand-desktop"
+summary = "Official FreeHand AI desktop app from Microsoft"
+website = "https://github.com/microsoft/freehand"
+
+[source]
+provider = "aur"
+pkgbase = "freehand-desktop-bin"
+aur_version = "0.1.6-2"
+commit_hash = "08f29950eaf4b396cd34a1c0ed7b4d292026bf06"
+type = "deb"
+url = "https://github.com/microsoft/freehand/releases/download/v0.1.6/freehand-desktop_0.1.6_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "microsoft/freehand"
+
+[checksum]
+algorithm = "sha256"
+value = "e9d66b27428a633c8f01f8656067b5da391be6b74efc581910f4dcd134557a79"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.000000
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:46:34Z"

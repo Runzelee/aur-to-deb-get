@@ -1,8 +1,88 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-27T11:31:18Z",
-  "package_count": 6,
+  "generated_at_utc": "2026-12-28T10:43:48Z",
+  "package_count": 16,
   "packages": [
+    {
+      "name": "armbian-imager",
+      "raw_name": "armbian-imager",
+      "architecture": "amd64",
+      "version": "2.5.1",
+      "pretty_name": "armbian-imager",
+      "summary": "Utility for flashing Armbian OS images to SD cards and USB drives.",
+      "website": "https://github.com/armbian/imager",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "armbian-imager-bin",
+        "aur_version": "2.5.1-1",
+        "commit_hash": "e31d8a9b53db8715193f67e0927ad23db126a668",
+        "type": "deb",
+        "url": "https://github.com/armbian/imager/releases/download/v2.5.1/Armbian.Imager_2.5.1_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "armbian/imager"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "82c9589c14af0169bb16cc9ffab5d906684efe5ef2a6e72001fb8f621fed6a8f",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.902163,
+        "num_votes": 5,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:48:10Z"
+      }
+    },
+    {
+      "name": "compress-pdf",
+      "raw_name": "compress-pdf",
+      "architecture": "all",
+      "version": "3.0.0",
+      "pretty_name": "compress-pdf",
+      "summary": "A simple tool that allows you to compress PDF files (prebuilt release)",
+      "website": "https://github.com/itsfoss/compress-pdf",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "compress-pdf-bin",
+        "aur_version": "3.0.0-2",
+        "commit_hash": "9655339c5b1af74c4897308e9cc1d809852b8996",
+        "type": "deb",
+        "url": "https://github.com/itsfoss/compress-pdf/releases/download/v3.0.0/compress-pdf_3.0.0_all.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "itsfoss/compress-pdf"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "2e1cb7f61dc55cbbf129cf28959e39da1bd486e11e9a558717124fb92ae7c550",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:46:03Z"
+      }
+    },
     {
       "name": "concat",
       "raw_name": "concat",
@@ -41,6 +121,86 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-27T11:32:53Z"
+      }
+    },
+    {
+      "name": "deadlock-mod-manager",
+      "raw_name": "deadlock-mod-manager",
+      "architecture": "amd64",
+      "version": "2.3.0",
+      "pretty_name": "deadlock-mod-manager",
+      "summary": "A mod manager for the Valve game Deadlock (binary)",
+      "website": "https://github.com/deadlock-mod-manager/deadlock-mod-manager",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "deadlock-modmanager-bin",
+        "aur_version": "2.3.0-1",
+        "commit_hash": "38e28476560b0aafd40a530fd83e9b0b12ff4663",
+        "type": "deb",
+        "url": "https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/download/v2.3.0/Deadlock.Mod.Manager_2.3.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "deadlock-mod-manager/deadlock-mod-manager"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "2cfe40a6ef57ebb306a78e7458dad6c7d2021ce7753631f8d8985e8691591f94",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.89594,
+        "num_votes": 5,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:48:33Z"
+      }
+    },
+    {
+      "name": "freehand-desktop",
+      "raw_name": "freehand-desktop",
+      "architecture": "amd64",
+      "version": "0.1.6",
+      "pretty_name": "freehand-desktop",
+      "summary": "Official FreeHand AI desktop app from Microsoft",
+      "website": "https://github.com/microsoft/freehand",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "freehand-desktop-bin",
+        "aur_version": "0.1.6-2",
+        "commit_hash": "08f29950eaf4b396cd34a1c0ed7b4d292026bf06",
+        "type": "deb",
+        "url": "https://github.com/microsoft/freehand/releases/download/v0.1.6/freehand-desktop_0.1.6_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "microsoft/freehand"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "e9d66b27428a633c8f01f8656067b5da391be6b74efc581910f4dcd134557a79",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:46:34Z"
       }
     },
     {
@@ -121,6 +281,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-27T11:32:20Z"
+      }
+    },
+    {
+      "name": "music-assistant",
+      "raw_name": "music-assistant",
+      "architecture": "amd64",
+      "version": "0.8.2",
+      "pretty_name": "music-assistant",
+      "summary": "Music Assistant Desktop Companion App",
+      "website": "https://github.com/music-assistant/desktop-app",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "music-assistant-desktop-bin",
+        "aur_version": "0.8.2-1",
+        "commit_hash": "116d701a28674381dff888aacf0651913cce43f3",
+        "type": "deb",
+        "url": "https://github.com/music-assistant/desktop-app/releases/download/0.8.2/Music.Assistant_0.8.2_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "music-assistant/desktop-app"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "fccb3b97ade27165c2cee620bce3400467c490b4b3664fa5f5aaf6c056877f38",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.878414,
+        "num_votes": 4,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:48:53Z"
       }
     },
     {
@@ -207,24 +407,24 @@
       "name": "recomp-launcher",
       "raw_name": "recomp-launcher",
       "architecture": "amd64",
-      "version": "0.95.0-beta.2",
+      "version": "0.95.0-beta.3",
       "pretty_name": "recomp-launcher",
       "summary": "Finds, installs, updates and starts recompiled and decompiled PC games (upstream binary)",
       "website": "https://github.com/elripalda/RecompLauncher",
       "source": {
         "provider": "aur",
         "pkgbase": "recomplauncher-bin",
-        "aur_version": "0.95.0.2-1",
-        "commit_hash": "95a28f54207f2b9ba5952aedec8a289d8a237577",
+        "aur_version": "0.95.0.3-1",
+        "commit_hash": "2787f5051f1917bf3bf8e711f5299b33062061b3",
         "type": "deb",
-        "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_amd64.deb",
+        "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.3/RecompLauncher_0.95.0-beta.3_amd64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "elripalda/recomplauncher"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "c4820fe7f49ab39c790928e0471a4ef90053155a0820bbe84ab8a9f7ded88705",
+        "value": "d35c2955576e13de154af8f9e188f77231e4ce8e8c254455a00a635d6822da75",
         "strength": "strong"
       },
       "upstream": {
@@ -237,10 +437,210 @@
         "pkgbase_cluster_size": 1
       },
       "verification": {
+        "ubuntu_2404": "l5_passed",
+        "ubuntu_2604": "pending",
+        "level": "L5",
+        "verified_at": "2026-12-28T10:44:54Z"
+      }
+    },
+    {
+      "name": "rosier",
+      "raw_name": "rosier",
+      "architecture": "amd64",
+      "version": "0.23.1",
+      "pretty_name": "rosier",
+      "summary": "Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once",
+      "website": "https://github.com/nao1215/rosier",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "rosier-bin",
+        "aur_version": "0.23.1-1",
+        "commit_hash": "893d8aa89ab5c43784440b5bfa4cc4c64f6d78d5",
+        "type": "deb",
+        "url": "https://github.com/nao1215/rosier/releases/download/v0.23.1/rosier-v0.23.1-x86_64-unknown-linux-gnu.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "nao1215/rosier"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "1c5a99154529ee8c93d30f9830a0eaa9c1dd4995054724ec01a4ca2a82bb7e70",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
         "ubuntu_2404": "l4_passed",
         "ubuntu_2604": "pending",
         "level": "L4",
-        "verified_at": "2026-12-27T11:21:10Z"
+        "verified_at": "2026-12-28T10:47:02Z"
+      }
+    },
+    {
+      "name": "termimus",
+      "raw_name": "termimus",
+      "architecture": "amd64",
+      "version": "0.10.0",
+      "pretty_name": "termimus",
+      "summary": "Self-hosted SSH & Server Manager desktop app (Termius alternative built with Tauri + React)",
+      "website": "https://github.com/termimus/termimus-ssh",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "termimus-ssh-bin",
+        "aur_version": "0.10.0-1",
+        "commit_hash": "f01f65b1b496127e7f3e1483f9d816107fc4574b",
+        "type": "deb",
+        "url": "https://github.com/termimus/termimus-ssh/releases/download/v0.10.0/Termimus_0.10.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "termimus/termimus-ssh"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "047acb95559f141c004019f5ecd1660f1706a7cd7bfcacc12597b31d8b7ddb41",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.954045,
+        "num_votes": 2,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:47:29Z"
+      }
+    },
+    {
+      "name": "viewrs",
+      "raw_name": "viewrs",
+      "architecture": "amd64",
+      "version": "0.2.37",
+      "pretty_name": "viewrs",
+      "summary": "Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI",
+      "website": "https://github.com/pandaJS404/ViewRS",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "viewrs-bin",
+        "aur_version": "0.2.37-1",
+        "commit_hash": "53b635b94c27535a026a07e1e28101b52406a0d0",
+        "type": "deb",
+        "url": "https://github.com/pandaJS404/ViewRS/releases/download/v0.2.37/ViewRS-v0.2.37-linux-x64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "pandajs404/viewrs"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b86158fc178b9711b1ead8ad86e9b6f0052c4fe0dcf790bb41777f15ecd11d08",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:47:09Z"
+      }
+    },
+    {
+      "name": "vrcx-0",
+      "raw_name": "vrcx-0",
+      "architecture": "amd64",
+      "version": "2.38.0",
+      "pretty_name": "vrcx-0",
+      "summary": "Friendship management tool for VRChat (Tauri version)",
+      "website": "https://github.com/Map1en/VRCX-0",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "vrcx-0-bin",
+        "aur_version": "2.38.0-1",
+        "commit_hash": "406a73c5e9f9be0326927d00503706d5463f0c45",
+        "type": "deb",
+        "url": "https://github.com/Map1en/VRCX-0/releases/download/v2.38.0/VRCX-0_2.38.0_linux_x86_64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "map1en/vrcx-0"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "dafe100db98d51446887de922fba0797fd4693ad66ad3482794fb38379986dfe",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.920671,
+        "num_votes": 3,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:47:50Z"
+      }
+    },
+    {
+      "name": "winboat",
+      "raw_name": "winboat",
+      "architecture": "amd64",
+      "version": "0.9.2",
+      "pretty_name": "winboat",
+      "summary": "Run Windows apps on Linux with seamless integration",
+      "website": "https://www.winboat.app",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "winboat-bin",
+        "aur_version": "0.9.2-1",
+        "commit_hash": "a686a0f8604aa55b5ddafa08a74c61b5c0403388",
+        "type": "deb",
+        "url": "https://github.com/TibixDev/winboat/releases/download/v0.9.2/winboat-0.9.2-amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "tibixdev/winboat"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "c01bfbabef6c1c57895dfb3165d4ca7c6912d2f63c67f61b2c2dd3e69449f0ba",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.019833,
+        "num_votes": 34,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-28T10:45:37Z"
       }
     }
   ]

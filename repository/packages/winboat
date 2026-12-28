@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='winboat'
+WEBSITE='https://www.winboat.app'
+SUMMARY='Run Windows apps on Linux with seamless integration'
+URL='https://github.com/TibixDev/winboat/releases/download/v0.9.2/winboat-0.9.2-amd64.deb'
+VERSION_PUBLISHED='0.9.2'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "c01bfbabef6c1c57895dfb3165d4ca7c6912d2f63c67f61b2c2dd3e69449f0ba" ]] || return 1
+}

@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='termimus'
+WEBSITE='https://github.com/termimus/termimus-ssh'
+SUMMARY='Self-hosted SSH & Server Manager desktop app (Termius alternative built with Tauri + React)'
+URL='https://github.com/termimus/termimus-ssh/releases/download/v0.10.0/Termimus_0.10.0_amd64.deb'
+VERSION_PUBLISHED='0.10.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "047acb95559f141c004019f5ecd1660f1706a7cd7bfcacc12597b31d8b7ddb41" ]] || return 1
+}

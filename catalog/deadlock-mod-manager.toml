@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "deadlock-mod-manager"
+raw_name = "deadlock-mod-manager"
+architecture = "amd64"
+version = "2.3.0"
+pretty_name = "deadlock-mod-manager"
+summary = "A mod manager for the Valve game Deadlock (binary)"
+website = "https://github.com/deadlock-mod-manager/deadlock-mod-manager"
+
+[source]
+provider = "aur"
+pkgbase = "deadlock-modmanager-bin"
+aur_version = "2.3.0-1"
+commit_hash = "38e28476560b0aafd40a530fd83e9b0b12ff4663"
+type = "deb"
+url = "https://github.com/deadlock-mod-manager/deadlock-mod-manager/releases/download/v2.3.0/Deadlock.Mod.Manager_2.3.0_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "deadlock-mod-manager/deadlock-mod-manager"
+
+[checksum]
+algorithm = "sha256"
+value = "2cfe40a6ef57ebb306a78e7458dad6c7d2021ce7753631f8d8985e8691591f94"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.895940
+num_votes = 5
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:48:33Z"

@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "vrcx-0"
+raw_name = "vrcx-0"
+architecture = "amd64"
+version = "2.38.0"
+pretty_name = "vrcx-0"
+summary = "Friendship management tool for VRChat (Tauri version)"
+website = "https://github.com/Map1en/VRCX-0"
+
+[source]
+provider = "aur"
+pkgbase = "vrcx-0-bin"
+aur_version = "2.38.0-1"
+commit_hash = "406a73c5e9f9be0326927d00503706d5463f0c45"
+type = "deb"
+url = "https://github.com/Map1en/VRCX-0/releases/download/v2.38.0/VRCX-0_2.38.0_linux_x86_64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "map1en/vrcx-0"
+
+[checksum]
+algorithm = "sha256"
+value = "dafe100db98d51446887de922fba0797fd4693ad66ad3482794fb38379986dfe"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.920671
+num_votes = 3
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:47:50Z"

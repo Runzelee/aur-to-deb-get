@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='music-assistant'
+WEBSITE='https://github.com/music-assistant/desktop-app'
+SUMMARY='Music Assistant Desktop Companion App'
+URL='https://github.com/music-assistant/desktop-app/releases/download/0.8.2/Music.Assistant_0.8.2_amd64.deb'
+VERSION_PUBLISHED='0.8.2'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "fccb3b97ade27165c2cee620bce3400467c490b4b3664fa5f5aaf6c056877f38" ]] || return 1
+}

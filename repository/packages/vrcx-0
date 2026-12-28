@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='vrcx-0'
+WEBSITE='https://github.com/Map1en/VRCX-0'
+SUMMARY='Friendship management tool for VRChat (Tauri version)'
+URL='https://github.com/Map1en/VRCX-0/releases/download/v2.38.0/VRCX-0_2.38.0_linux_x86_64.deb'
+VERSION_PUBLISHED='2.38.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "dafe100db98d51446887de922fba0797fd4693ad66ad3482794fb38379986dfe" ]] || return 1
+}

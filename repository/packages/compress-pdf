@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='compress-pdf'
+WEBSITE='https://github.com/itsfoss/compress-pdf'
+SUMMARY='A simple tool that allows you to compress PDF files (prebuilt release)'
+URL='https://github.com/itsfoss/compress-pdf/releases/download/v3.0.0/compress-pdf_3.0.0_all.deb'
+VERSION_PUBLISHED='3.0.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "2e1cb7f61dc55cbbf129cf28959e39da1bd486e11e9a558717124fb92ae7c550" ]] || return 1
+}

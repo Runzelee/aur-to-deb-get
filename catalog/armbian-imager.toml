@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "armbian-imager"
+raw_name = "armbian-imager"
+architecture = "amd64"
+version = "2.5.1"
+pretty_name = "armbian-imager"
+summary = "Utility for flashing Armbian OS images to SD cards and USB drives."
+website = "https://github.com/armbian/imager"
+
+[source]
+provider = "aur"
+pkgbase = "armbian-imager-bin"
+aur_version = "2.5.1-1"
+commit_hash = "e31d8a9b53db8715193f67e0927ad23db126a668"
+type = "deb"
+url = "https://github.com/armbian/imager/releases/download/v2.5.1/Armbian.Imager_2.5.1_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "armbian/imager"
+
+[checksum]
+algorithm = "sha256"
+value = "82c9589c14af0169bb16cc9ffab5d906684efe5ef2a6e72001fb8f621fed6a8f"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.902163
+num_votes = 5
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:48:10Z"

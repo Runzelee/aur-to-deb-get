@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "viewrs"
+raw_name = "viewrs"
+architecture = "amd64"
+version = "0.2.37"
+pretty_name = "viewrs"
+summary = "Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI"
+website = "https://github.com/pandaJS404/ViewRS"
+
+[source]
+provider = "aur"
+pkgbase = "viewrs-bin"
+aur_version = "0.2.37-1"
+commit_hash = "53b635b94c27535a026a07e1e28101b52406a0d0"
+type = "deb"
+url = "https://github.com/pandaJS404/ViewRS/releases/download/v0.2.37/ViewRS-v0.2.37-linux-x64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "pandajs404/viewrs"
+
+[checksum]
+algorithm = "sha256"
+value = "b86158fc178b9711b1ead8ad86e9b6f0052c4fe0dcf790bb41777f15ecd11d08"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.000000
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:47:09Z"

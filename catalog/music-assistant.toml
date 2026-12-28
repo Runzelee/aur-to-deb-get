@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "music-assistant"
+raw_name = "music-assistant"
+architecture = "amd64"
+version = "0.8.2"
+pretty_name = "music-assistant"
+summary = "Music Assistant Desktop Companion App"
+website = "https://github.com/music-assistant/desktop-app"
+
+[source]
+provider = "aur"
+pkgbase = "music-assistant-desktop-bin"
+aur_version = "0.8.2-1"
+commit_hash = "116d701a28674381dff888aacf0651913cce43f3"
+type = "deb"
+url = "https://github.com/music-assistant/desktop-app/releases/download/0.8.2/Music.Assistant_0.8.2_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "music-assistant/desktop-app"
+
+[checksum]
+algorithm = "sha256"
+value = "fccb3b97ade27165c2cee620bce3400467c490b4b3664fa5f5aaf6c056877f38"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.878414
+num_votes = 4
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:48:53Z"

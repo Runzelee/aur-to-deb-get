@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "compress-pdf"
+raw_name = "compress-pdf"
+architecture = "all"
+version = "3.0.0"
+pretty_name = "compress-pdf"
+summary = "A simple tool that allows you to compress PDF files (prebuilt release)"
+website = "https://github.com/itsfoss/compress-pdf"
+
+[source]
+provider = "aur"
+pkgbase = "compress-pdf-bin"
+aur_version = "3.0.0-2"
+commit_hash = "9655339c5b1af74c4897308e9cc1d809852b8996"
+type = "deb"
+url = "https://github.com/itsfoss/compress-pdf/releases/download/v3.0.0/compress-pdf_3.0.0_all.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "itsfoss/compress-pdf"
+
+[checksum]
+algorithm = "sha256"
+value = "2e1cb7f61dc55cbbf129cf28959e39da1bd486e11e9a558717124fb92ae7c550"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.000000
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-28T10:46:03Z"

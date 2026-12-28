@@ -4,7 +4,7 @@ schema_version = 1
 name = "recomp-launcher"
 raw_name = "recomp-launcher"
 architecture = "amd64"
-version = "0.95.0-beta.2"
+version = "0.95.0-beta.3"
 pretty_name = "recomp-launcher"
 summary = "Finds, installs, updates and starts recompiled and decompiled PC games (upstream binary)"
 website = "https://github.com/elripalda/RecompLauncher"
@@ -12,17 +12,17 @@ website = "https://github.com/elripalda/RecompLauncher"
 [source]
 provider = "aur"
 pkgbase = "recomplauncher-bin"
-aur_version = "0.95.0.2-1"
-commit_hash = "95a28f54207f2b9ba5952aedec8a289d8a237577"
+aur_version = "0.95.0.3-1"
+commit_hash = "2787f5051f1917bf3bf8e711f5299b33062061b3"
 type = "deb"
-url = "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_amd64.deb"
+url = "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.3/RecompLauncher_0.95.0-beta.3_amd64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "elripalda/recomplauncher"
 
 [checksum]
 algorithm = "sha256"
-value = "c4820fe7f49ab39c790928e0471a4ef90053155a0820bbe84ab8a9f7ded88705"
+value = "d35c2955576e13de154af8f9e188f77231e4ce8e8c254455a00a635d6822da75"
 strength = "strong"
 
 [upstream]
@@ -35,7 +35,7 @@ num_votes = 4
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-27T11:21:10Z"
+level = "L5"
+verified_at = "2026-12-28T10:44:54Z"

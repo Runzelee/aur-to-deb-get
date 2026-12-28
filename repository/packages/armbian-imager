@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='armbian-imager'
+WEBSITE='https://github.com/armbian/imager'
+SUMMARY='Utility for flashing Armbian OS images to SD cards and USB drives.'
+URL='https://github.com/armbian/imager/releases/download/v2.5.1/Armbian.Imager_2.5.1_amd64.deb'
+VERSION_PUBLISHED='2.5.1'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "82c9589c14af0169bb16cc9ffab5d906684efe5ef2a6e72001fb8f621fed6a8f" ]] || return 1
+}
