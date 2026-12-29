@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "macro-hard-todo"
+raw_name = "macro-hard-todo"
+architecture = "amd64"
+version = "0.4.2"
+pretty_name = "macro-hard-todo"
+summary = "MacroHard Todo - a local-first task manager"
+website = "https://github.com/lei-ctyh/MacroHardTodo"
+
+[source]
+provider = "aur"
+pkgbase = "macrohard-todo-bin"
+aur_version = "0.4.2-1"
+commit_hash = "e1decf1cae89bd1db9ef0d9d6276d3531864594e"
+type = "deb"
+url = "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "lei-ctyh/macrohardtodo"
+
+[checksum]
+algorithm = "sha256"
+value = "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.867242
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:24:28Z"

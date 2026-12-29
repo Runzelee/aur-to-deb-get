@@ -1,8 +1,48 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-28T10:43:48Z",
-  "package_count": 16,
+  "generated_at_utc": "2026-12-29T10:20:37Z",
+  "package_count": 26,
   "packages": [
+    {
+      "name": "alpha-harness",
+      "raw_name": "alpha-harness",
+      "architecture": "amd64",
+      "version": "2026.12.4",
+      "pretty_name": "alpha-harness",
+      "summary": "Local research studio for the WorldQuant BRAIN platform (desktop launcher)",
+      "website": "https://github.com/residual-lab/alpha-harness",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "alpha-harness",
+        "aur_version": "2026.12.4-1",
+        "commit_hash": "9d9daef72abadbfb7be5770972d3c663cd70557d",
+        "type": "deb",
+        "url": "https://github.com/residual-lab/alpha-harness/releases/download/v2026.12.4/AlphaHarness-linux-amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "residual-lab/alpha-harness"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "2da651fefcfd59eff74154ed2becce0ea612d74fb4a63ece213f23641d4bc40a",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.866851,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:24:47Z"
+      }
+    },
     {
       "name": "armbian-imager",
       "raw_name": "armbian-imager",
@@ -164,6 +204,86 @@
       }
     },
     {
+      "name": "detour",
+      "raw_name": "detour",
+      "architecture": "amd64",
+      "version": "0.7.3",
+      "pretty_name": "detour",
+      "summary": "Detour desktop app (Tauri shell around detour-core)",
+      "website": "https://detourssh.com/",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "detour-bin",
+        "aur_version": "0.7.3-2",
+        "commit_hash": "730d2334c19112294d8acf07f4cfa668206f5f77",
+        "type": "deb",
+        "url": "https://github.com/INotSleep/Detour/releases/download/v0.7.3/Detour_0.7.3_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "inotsleep/detour"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "29d9bb49a19a4d2c388b9955dba3cb6ef6248ed016de7a470156816be8798507",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:23:29Z"
+      }
+    },
+    {
+      "name": "esp-home-device-builder",
+      "raw_name": "esp-home-device-builder",
+      "architecture": "amd64",
+      "version": "1.4.0",
+      "pretty_name": "esp-home-device-builder",
+      "summary": "ESPHome Device Builder desktop app (pre-built binary)",
+      "website": "https://github.com/esphome/esphome-desktop",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "esphome-desktop-bin",
+        "aur_version": "1.4.0-1",
+        "commit_hash": "16b0a4eccb96d86705aa3a12f92efba14dd0e3c5",
+        "type": "deb",
+        "url": "https://github.com/esphome/esphome-desktop/releases/download/v1.4.0/ESPHome.Device.Builder_1.4.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "esphome/esphome-desktop"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "023013c11e15864a47251b232a45d4d5aa31fb375835fdac503e60e75a389c52",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.25489,
+        "num_votes": 6,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:22:43Z"
+      }
+    },
+    {
       "name": "freehand-desktop",
       "raw_name": "freehand-desktop",
       "architecture": "amd64",
@@ -284,6 +404,86 @@
       }
     },
     {
+      "name": "libreoffice-impress-templates-all",
+      "raw_name": "libreoffice-impress-templates-all",
+      "architecture": "all",
+      "version": "2.2.20160725-0ubuntu1",
+      "pretty_name": "libreoffice-impress-templates-all",
+      "summary": "Freely-licensed LibreOffice Impress templates",
+      "website": "https://dohliam.github.io/libreoffice-impress-templates",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "libreoffice-impress-templates",
+        "aur_version": "2.2-4",
+        "commit_hash": "d6046380547329907b63baf9f00a0649a186a8d1",
+        "type": "deb",
+        "url": "https://github.com/dohliam/libreoffice-impress-templates/releases/download/v2.2/libreoffice-impress-templates-all_2.2-1.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "dohliam/libreoffice-impress-templates"
+      },
+      "checksum": {
+        "algorithm": "sha512",
+        "value": "1395360240649bd6a6cc7e838b542cd2cf7535401a47307dcbde0e7d00f81f4069c1f13e030be4d8ead4655264753960263ab108530c9e0b04fa63faaaae00cf",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.767357,
+        "num_votes": 22,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:25:01Z"
+      }
+    },
+    {
+      "name": "macro-hard-todo",
+      "raw_name": "macro-hard-todo",
+      "architecture": "amd64",
+      "version": "0.4.2",
+      "pretty_name": "macro-hard-todo",
+      "summary": "MacroHard Todo - a local-first task manager",
+      "website": "https://github.com/lei-ctyh/MacroHardTodo",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "macrohard-todo-bin",
+        "aur_version": "0.4.2-1",
+        "commit_hash": "e1decf1cae89bd1db9ef0d9d6276d3531864594e",
+        "type": "deb",
+        "url": "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "lei-ctyh/macrohardtodo"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.867242,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:24:28Z"
+      }
+    },
+    {
       "name": "music-assistant",
       "raw_name": "music-assistant",
       "architecture": "amd64",
@@ -321,6 +521,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-28T10:48:53Z"
+      }
+    },
+    {
+      "name": "open-pdf-studio",
+      "raw_name": "open-pdf-studio",
+      "architecture": "amd64",
+      "version": "2026.52.8",
+      "pretty_name": "open-pdf-studio",
+      "summary": "a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware.",
+      "website": "https://github.com/OpenAEC-Foundation/open-pdf-studio",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "open-pdf-studio-bin",
+        "aur_version": "2026.52.8-1",
+        "commit_hash": "48d96c9e4f97d409651f2fce03c1e679f1f3d35c",
+        "type": "deb",
+        "url": "https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.8/Open.PDF.Studio_2026.52.8_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "openaec-foundation/open-pdf-studio"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "b4ae9d4413263a135f74dca0915855ad6fe7b550bfdc67deff5fbf25533df981",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.868119,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:24:10Z"
       }
     },
     {
@@ -404,6 +644,86 @@
       }
     },
     {
+      "name": "pandora-launcher",
+      "raw_name": "pandora-launcher",
+      "architecture": "amd64",
+      "version": "6.0.0",
+      "pretty_name": "pandora-launcher",
+      "summary": "A modern Minecraft launcher that balances ease-of-use with powerful instance management features. (official binary version)",
+      "website": "http://pandora.moulberry.com/",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "pandora-launcher-bin",
+        "aur_version": "6.0.0-1",
+        "commit_hash": "3250036a9083d1ba6cc8b5c05e00ef2413de800e",
+        "type": "deb",
+        "url": "https://github.com/Moulberry/PandoraLauncher/releases/download/v6.0.0/PandoraLauncher-Linux-x86_64_6.0.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "moulberry/pandoralauncher"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "13a0dba08946b637169b2ef42d410d638c3aee54d1467e691474724ac9c07302",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.047688,
+        "num_votes": 4,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:22:49Z"
+      }
+    },
+    {
+      "name": "qubit",
+      "raw_name": "qubit",
+      "architecture": "amd64",
+      "version": "0.6.0",
+      "pretty_name": "qubit",
+      "summary": "Native desktop client for Kubernetes clusters and SSH hosts",
+      "website": "https://github.com/loopyreviews/qubit",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "qubit-bin",
+        "aur_version": "0.6.0-1",
+        "commit_hash": "fcc54d5e1d8b70da932ef80a129db191037fec32",
+        "type": "deb",
+        "url": "https://github.com/loopyreviews/qubit/releases/download/v0.6.0/qubit_0.6.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "loopyreviews/qubit"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "fe39195558400007d21679d37130703ae5af5c27350983053120549546dc656b",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.866754,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:24:53Z"
+      }
+    },
+    {
       "name": "recomp-launcher",
       "raw_name": "recomp-launcher",
       "architecture": "amd64",
@@ -447,24 +767,24 @@
       "name": "rosier",
       "raw_name": "rosier",
       "architecture": "amd64",
-      "version": "0.23.1",
+      "version": "0.25.2",
       "pretty_name": "rosier",
       "summary": "Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once",
       "website": "https://github.com/nao1215/rosier",
       "source": {
         "provider": "aur",
         "pkgbase": "rosier-bin",
-        "aur_version": "0.23.1-1",
-        "commit_hash": "893d8aa89ab5c43784440b5bfa4cc4c64f6d78d5",
+        "aur_version": "0.25.2-1",
+        "commit_hash": "441303c587c7727ba6d43e960212ad500f5284fe",
         "type": "deb",
-        "url": "https://github.com/nao1215/rosier/releases/download/v0.23.1/rosier-v0.23.1-x86_64-unknown-linux-gnu.deb",
+        "url": "https://github.com/nao1215/rosier/releases/download/v0.25.2/rosier-v0.25.2-x86_64-unknown-linux-gnu.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "nao1215/rosier"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "1c5a99154529ee8c93d30f9830a0eaa9c1dd4995054724ec01a4ca2a82bb7e70",
+        "value": "c28fa63add69494973fa91d1f998e1bcd2420a34e1488e1b3712c2179f6434fb",
         "strength": "strong"
       },
       "upstream": {
@@ -477,10 +797,50 @@
         "pkgbase_cluster_size": 1
       },
       "verification": {
+        "ubuntu_2404": "l5_passed",
+        "ubuntu_2604": "pending",
+        "level": "L5",
+        "verified_at": "2026-12-29T10:21:56Z"
+      }
+    },
+    {
+      "name": "tasksorg-llc-tasks-org",
+      "raw_name": "tasksorg-llc-tasks-org",
+      "architecture": "amd64",
+      "version": "15.16.0",
+      "pretty_name": "tasksorg-llc-tasks-org",
+      "summary": "Tasks.org: Open Source, Open Protocol, To-Do Lists & Reminders that's Private, Powerful, flexible, Customizable and multilingual, with Multiple sync options",
+      "website": "https://tasks.org",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "tasks-bin",
+        "aur_version": "15.16-1",
+        "commit_hash": "8e58f7c6ee1aa2f8ea16a4e1498dd7ec1c77d860",
+        "type": "deb",
+        "url": "https://github.com/tasks/tasks/releases/download/15.16/tasksorg-llc-tasks-org_15.16.0_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "tasks/tasks"
+      },
+      "checksum": {
+        "algorithm": "b2",
+        "value": "7b811a56dae2dfc692c9c68659ad85393dc88f42f958a09ea8fe36f6468201e62036ae6c48cc8d429ccb916620b9bec25af20d7b4c5f5277a3de1ff487bd34ca",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.042474,
+        "num_votes": 9,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
         "ubuntu_2404": "l4_passed",
         "ubuntu_2604": "pending",
         "level": "L4",
-        "verified_at": "2026-12-28T10:47:02Z"
+        "verified_at": "2026-12-29T10:23:09Z"
       }
     },
     {
@@ -641,6 +1001,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-28T10:45:37Z"
+      }
+    },
+    {
+      "name": "youwee",
+      "raw_name": "youwee",
+      "architecture": "amd64",
+      "version": "0.22.0",
+      "pretty_name": "youwee",
+      "summary": "A beautifull YouTube, TikTok, Instagram and 1800+ sites downloader (yt-dlp GUI) and AI summary video content for cross-platform.",
+      "website": "https://github.com/vanloctech/youwee",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "youwee-bin",
+        "aur_version": "0.22.0-1",
+        "commit_hash": "b162c849e51b2f94a0806cc77695c983d7cf0d3e",
+        "type": "deb",
+        "url": "https://github.com/vanloctech/youwee/releases/download/v0.22.0/Youwee-Linux.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "vanloctech/youwee"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "f0a9624863bd84abc6ed6a67d4df4bbeaf9b3c74c92de814ae2f96927cb90ddd",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.873475,
+        "num_votes": 2,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-29T10:23:50Z"
       }
     }
   ]

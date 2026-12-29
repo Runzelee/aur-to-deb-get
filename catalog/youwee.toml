@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "youwee"
+raw_name = "youwee"
+architecture = "amd64"
+version = "0.22.0"
+pretty_name = "youwee"
+summary = "A beautifull YouTube, TikTok, Instagram and 1800+ sites downloader (yt-dlp GUI) and AI summary video content for cross-platform."
+website = "https://github.com/vanloctech/youwee"
+
+[source]
+provider = "aur"
+pkgbase = "youwee-bin"
+aur_version = "0.22.0-1"
+commit_hash = "b162c849e51b2f94a0806cc77695c983d7cf0d3e"
+type = "deb"
+url = "https://github.com/vanloctech/youwee/releases/download/v0.22.0/Youwee-Linux.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "vanloctech/youwee"
+
+[checksum]
+algorithm = "sha256"
+value = "f0a9624863bd84abc6ed6a67d4df4bbeaf9b3c74c92de814ae2f96927cb90ddd"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.873475
+num_votes = 2
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:23:50Z"

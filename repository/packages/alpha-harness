@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='alpha-harness'
+WEBSITE='https://github.com/residual-lab/alpha-harness'
+SUMMARY='Local research studio for the WorldQuant BRAIN platform (desktop launcher)'
+URL='https://github.com/residual-lab/alpha-harness/releases/download/v2026.12.4/AlphaHarness-linux-amd64.deb'
+VERSION_PUBLISHED='2026.12.4'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "2da651fefcfd59eff74154ed2becce0ea612d74fb4a63ece213f23641d4bc40a" ]] || return 1
+}

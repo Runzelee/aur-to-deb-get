@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='qubit'
+WEBSITE='https://github.com/loopyreviews/qubit'
+SUMMARY='Native desktop client for Kubernetes clusters and SSH hosts'
+URL='https://github.com/loopyreviews/qubit/releases/download/v0.6.0/qubit_0.6.0_amd64.deb'
+VERSION_PUBLISHED='0.6.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "fe39195558400007d21679d37130703ae5af5c27350983053120549546dc656b" ]] || return 1
+}

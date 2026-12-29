@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='detour'
+WEBSITE='https://detourssh.com/'
+SUMMARY='Detour desktop app (Tauri shell around detour-core)'
+URL='https://github.com/INotSleep/Detour/releases/download/v0.7.3/Detour_0.7.3_amd64.deb'
+VERSION_PUBLISHED='0.7.3'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "29d9bb49a19a4d2c388b9955dba3cb6ef6248ed016de7a470156816be8798507" ]] || return 1
+}

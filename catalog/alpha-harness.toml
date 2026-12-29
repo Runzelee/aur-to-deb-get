@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "alpha-harness"
+raw_name = "alpha-harness"
+architecture = "amd64"
+version = "2026.12.4"
+pretty_name = "alpha-harness"
+summary = "Local research studio for the WorldQuant BRAIN platform (desktop launcher)"
+website = "https://github.com/residual-lab/alpha-harness"
+
+[source]
+provider = "aur"
+pkgbase = "alpha-harness"
+aur_version = "2026.12.4-1"
+commit_hash = "9d9daef72abadbfb7be5770972d3c663cd70557d"
+type = "deb"
+url = "https://github.com/residual-lab/alpha-harness/releases/download/v2026.12.4/AlphaHarness-linux-amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "residual-lab/alpha-harness"
+
+[checksum]
+algorithm = "sha256"
+value = "2da651fefcfd59eff74154ed2becce0ea612d74fb4a63ece213f23641d4bc40a"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.866851
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:24:47Z"

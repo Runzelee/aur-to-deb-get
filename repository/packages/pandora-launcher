@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='pandora-launcher'
+WEBSITE='http://pandora.moulberry.com/'
+SUMMARY='A modern Minecraft launcher that balances ease-of-use with powerful instance management features. (official binary version)'
+URL='https://github.com/Moulberry/PandoraLauncher/releases/download/v6.0.0/PandoraLauncher-Linux-x86_64_6.0.0_amd64.deb'
+VERSION_PUBLISHED='6.0.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "13a0dba08946b637169b2ef42d410d638c3aee54d1467e691474724ac9c07302" ]] || return 1
+}

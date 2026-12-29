@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='esp-home-device-builder'
+WEBSITE='https://github.com/esphome/esphome-desktop'
+SUMMARY='ESPHome Device Builder desktop app (pre-built binary)'
+URL='https://github.com/esphome/esphome-desktop/releases/download/v1.4.0/ESPHome.Device.Builder_1.4.0_amd64.deb'
+VERSION_PUBLISHED='1.4.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "023013c11e15864a47251b232a45d4d5aa31fb375835fdac503e60e75a389c52" ]] || return 1
+}

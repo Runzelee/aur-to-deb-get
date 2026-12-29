@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='macro-hard-todo'
+WEBSITE='https://github.com/lei-ctyh/MacroHardTodo'
+SUMMARY='MacroHard Todo - a local-first task manager'
+URL='https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb'
+VERSION_PUBLISHED='0.4.2'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81" ]] || return 1
+}

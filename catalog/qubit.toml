@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "qubit"
+raw_name = "qubit"
+architecture = "amd64"
+version = "0.6.0"
+pretty_name = "qubit"
+summary = "Native desktop client for Kubernetes clusters and SSH hosts"
+website = "https://github.com/loopyreviews/qubit"
+
+[source]
+provider = "aur"
+pkgbase = "qubit-bin"
+aur_version = "0.6.0-1"
+commit_hash = "fcc54d5e1d8b70da932ef80a129db191037fec32"
+type = "deb"
+url = "https://github.com/loopyreviews/qubit/releases/download/v0.6.0/qubit_0.6.0_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "loopyreviews/qubit"
+
+[checksum]
+algorithm = "sha256"
+value = "fe39195558400007d21679d37130703ae5af5c27350983053120549546dc656b"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.866754
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:24:53Z"

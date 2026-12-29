@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='rosier'
 WEBSITE='https://github.com/nao1215/rosier'
 SUMMARY='Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once'
-URL='https://github.com/nao1215/rosier/releases/download/v0.23.1/rosier-v0.23.1-x86_64-unknown-linux-gnu.deb'
-VERSION_PUBLISHED='0.23.1'
+URL='https://github.com/nao1215/rosier/releases/download/v0.25.2/rosier-v0.25.2-x86_64-unknown-linux-gnu.deb'
+VERSION_PUBLISHED='0.25.2'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "1c5a99154529ee8c93d30f9830a0eaa9c1dd4995054724ec01a4ca2a82bb7e70" ]] || return 1
+    [[ "${actual%% *}" == "c28fa63add69494973fa91d1f998e1bcd2420a34e1488e1b3712c2179f6434fb" ]] || return 1
 }

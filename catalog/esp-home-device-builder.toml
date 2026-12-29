@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "esp-home-device-builder"
+raw_name = "esp-home-device-builder"
+architecture = "amd64"
+version = "1.4.0"
+pretty_name = "esp-home-device-builder"
+summary = "ESPHome Device Builder desktop app (pre-built binary)"
+website = "https://github.com/esphome/esphome-desktop"
+
+[source]
+provider = "aur"
+pkgbase = "esphome-desktop-bin"
+aur_version = "1.4.0-1"
+commit_hash = "16b0a4eccb96d86705aa3a12f92efba14dd0e3c5"
+type = "deb"
+url = "https://github.com/esphome/esphome-desktop/releases/download/v1.4.0/ESPHome.Device.Builder_1.4.0_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "esphome/esphome-desktop"
+
+[checksum]
+algorithm = "sha256"
+value = "023013c11e15864a47251b232a45d4d5aa31fb375835fdac503e60e75a389c52"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.254890
+num_votes = 6
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:22:43Z"

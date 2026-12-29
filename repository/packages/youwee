@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='youwee'
+WEBSITE='https://github.com/vanloctech/youwee'
+SUMMARY='A beautifull YouTube, TikTok, Instagram and 1800+ sites downloader (yt-dlp GUI) and AI summary video content for cross-platform.'
+URL='https://github.com/vanloctech/youwee/releases/download/v0.22.0/Youwee-Linux.deb'
+VERSION_PUBLISHED='0.22.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "f0a9624863bd84abc6ed6a67d4df4bbeaf9b3c74c92de814ae2f96927cb90ddd" ]] || return 1
+}

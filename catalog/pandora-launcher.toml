@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "pandora-launcher"
+raw_name = "pandora-launcher"
+architecture = "amd64"
+version = "6.0.0"
+pretty_name = "pandora-launcher"
+summary = "A modern Minecraft launcher that balances ease-of-use with powerful instance management features. (official binary version)"
+website = "http://pandora.moulberry.com/"
+
+[source]
+provider = "aur"
+pkgbase = "pandora-launcher-bin"
+aur_version = "6.0.0-1"
+commit_hash = "3250036a9083d1ba6cc8b5c05e00ef2413de800e"
+type = "deb"
+url = "https://github.com/Moulberry/PandoraLauncher/releases/download/v6.0.0/PandoraLauncher-Linux-x86_64_6.0.0_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "moulberry/pandoralauncher"
+
+[checksum]
+algorithm = "sha256"
+value = "13a0dba08946b637169b2ef42d410d638c3aee54d1467e691474724ac9c07302"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.047688
+num_votes = 4
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:22:49Z"

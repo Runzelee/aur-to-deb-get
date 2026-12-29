@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "open-pdf-studio"
+raw_name = "open-pdf-studio"
+architecture = "amd64"
+version = "2026.52.8"
+pretty_name = "open-pdf-studio"
+summary = "a lightweight, native desktop application that provides professional-grade PDF annotation, markup, and editing tools without subscriptions, telemetry, or bloatware."
+website = "https://github.com/OpenAEC-Foundation/open-pdf-studio"
+
+[source]
+provider = "aur"
+pkgbase = "open-pdf-studio-bin"
+aur_version = "2026.52.8-1"
+commit_hash = "48d96c9e4f97d409651f2fce03c1e679f1f3d35c"
+type = "deb"
+url = "https://github.com/OpenAEC-Foundation/open-pdf-studio/releases/download/v2026.52.8/Open.PDF.Studio_2026.52.8_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "openaec-foundation/open-pdf-studio"
+
+[checksum]
+algorithm = "sha256"
+value = "b4ae9d4413263a135f74dca0915855ad6fe7b550bfdc67deff5fbf25533df981"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.868119
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-29T10:24:10Z"
