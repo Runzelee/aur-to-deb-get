@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-29T10:20:37Z",
-  "package_count": 26,
+  "generated_at_utc": "2026-12-30T10:12:14Z",
+  "package_count": 32,
   "packages": [
     {
       "name": "alpha-harness",
@@ -81,6 +81,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-28T10:48:10Z"
+      }
+    },
+    {
+      "name": "clima",
+      "raw_name": "clima",
+      "architecture": "amd64",
+      "version": "0.1.0-1",
+      "pretty_name": "clima",
+      "summary": "Native weather application for GNOME with data from Open-Meteo",
+      "website": "https://github.com/adriantaf/clima",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "clima-bin",
+        "aur_version": "0.1.0-1",
+        "commit_hash": "9b4412202ea3cbecfa70dab35c21ac458d6f6e2e",
+        "type": "deb",
+        "url": "https://github.com/adriantaf/clima/releases/download/0.1.0/clima_0.1.0-1_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "adriantaf/clima"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "8013a4b1071d8724b1b4400ecde56f6c92801e75cad8e1109241601b6c4a5b5b",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.752614,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-30T10:15:24Z"
       }
     },
     {
@@ -327,24 +367,24 @@
       "name": "hiddify",
       "raw_name": "hiddify",
       "architecture": "amd64",
-      "version": "5.9.15+50915",
+      "version": "6.2.1+60201",
       "pretty_name": "hiddify",
       "summary": "Multi-platform auto-proxy client supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH, and more. Open-source, secure, and ad-free.",
       "website": "https://github.com/hiddify/hiddify-app",
       "source": {
         "provider": "aur",
         "pkgbase": "hiddify-desktop-bin",
-        "aur_version": "5.9.15-1",
-        "commit_hash": "d976292c495248d0ce9c4900f514081ad373f736",
+        "aur_version": "6.2.1-1",
+        "commit_hash": "857798575003fc662a98ee9577eb5055b4f4c7fa",
         "type": "deb",
-        "url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb",
+        "url": "https://github.com/hiddify/hiddify-app/releases/download/v6.2.1/Hiddify-Debian-x64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "hiddify/hiddify-app"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "f90762994b274e0b51c871739f4b6bc8ea7cda3139f897efc49e101fc5c00d77",
+        "value": "61d6e5a65fe1e60a822a1ecddfdd4163be57e42b098df326dc191760d36d0871",
         "strength": "strong"
       },
       "upstream": {
@@ -357,10 +397,50 @@
         "pkgbase_cluster_size": 1
       },
       "verification": {
+        "ubuntu_2404": "l5_passed",
+        "ubuntu_2604": "pending",
+        "level": "L5",
+        "verified_at": "2026-12-30T10:12:51Z"
+      }
+    },
+    {
+      "name": "hyprism",
+      "raw_name": "hyprism",
+      "architecture": "amd64",
+      "version": "4.0.0",
+      "pretty_name": "hyprism",
+      "summary": "A multiplatform Hytale launcher with mod manager and more! (binary version)",
+      "website": "https://github.com/hyprismteam/Hyprism",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "hyprism-bin",
+        "aur_version": "4.0.0-1",
+        "commit_hash": "68ebf9724b4c74032eefea63e10ff3a3c35270ad",
+        "type": "deb",
+        "url": "https://github.com/hyprismteam/Hyprism/releases/download/v4.0.0/HyPrism-linux-x64-4.0.0.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "hyprismteam/hyprism"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "5e9af70f27ee1b107fb1fcb83ff6f0cfc05fe46271113b6fcf52f0310793cb13",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.051798,
+        "num_votes": 4,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
         "ubuntu_2404": "l4_passed",
         "ubuntu_2604": "pending",
         "level": "L4",
-        "verified_at": "2026-12-27T11:32:29Z"
+        "verified_at": "2026-12-30T10:14:28Z"
       }
     },
     {
@@ -401,6 +481,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-27T11:32:20Z"
+      }
+    },
+    {
+      "name": "learnx",
+      "raw_name": "learnx",
+      "architecture": "amd64",
+      "version": "19.6.0",
+      "pretty_name": "learnx",
+      "summary": "App for Tsinghua University Web Learning",
+      "website": "https://github.com/robertying/learnX",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "learnx-bin",
+        "aur_version": "19.6.0-1",
+        "commit_hash": "90f3b98fed72044c4e2387e2201c47b0999921d0",
+        "type": "deb",
+        "url": "https://github.com/robertying/learnX/releases/download/v19.6.0/learnX-linux-amd64-v19.6.0.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "robertying/learnx"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "09e26e193c1eca2fe11c700162c5e8f9394075a0f7d4f6a196137a3d96d4046d",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-30T10:14:46Z"
       }
     },
     {
@@ -447,24 +567,24 @@
       "name": "macro-hard-todo",
       "raw_name": "macro-hard-todo",
       "architecture": "amd64",
-      "version": "0.4.2",
+      "version": "0.4.3",
       "pretty_name": "macro-hard-todo",
       "summary": "MacroHard Todo - a local-first task manager",
       "website": "https://github.com/lei-ctyh/MacroHardTodo",
       "source": {
         "provider": "aur",
         "pkgbase": "macrohard-todo-bin",
-        "aur_version": "0.4.2-1",
-        "commit_hash": "e1decf1cae89bd1db9ef0d9d6276d3531864594e",
+        "aur_version": "0.4.3-1",
+        "commit_hash": "78c877d2cd1048c5eab6b7c908672f8a69d52a19",
         "type": "deb",
-        "url": "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb",
+        "url": "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.3/MacroHard.Todo_0.4.3_amd64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "lei-ctyh/macrohardtodo"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81",
+        "value": "9ecfac4385269a8fd72f4808e60d92bf8d521421533aac0aa119cdbf68a4e175",
         "strength": "strong"
       },
       "upstream": {
@@ -477,10 +597,10 @@
         "pkgbase_cluster_size": 1
       },
       "verification": {
-        "ubuntu_2404": "l4_passed",
+        "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
-        "level": "L4",
-        "verified_at": "2026-12-29T10:24:28Z"
+        "level": "L5",
+        "verified_at": "2026-12-30T10:13:13Z"
       }
     },
     {
@@ -521,6 +641,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-28T10:48:53Z"
+      }
+    },
+    {
+      "name": "nimbra",
+      "raw_name": "nimbra",
+      "architecture": "amd64",
+      "version": "0.1.91",
+      "pretty_name": "nimbra",
+      "summary": "A calm, fast email client",
+      "website": "https://nimbra.me",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "nimbra-bin",
+        "aur_version": "0.1.91-1",
+        "commit_hash": "2bf3805b855ca779ad25c9bb0ce509d2b56c1bfd",
+        "type": "deb",
+        "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "nimbra-mail/desktop"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.752781,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-30T10:15:12Z"
       }
     },
     {
@@ -607,24 +767,24 @@
       "name": "opentubex",
       "raw_name": "opentubex",
       "architecture": "amd64",
-      "version": "0.39.1",
+      "version": "0.39.2",
       "pretty_name": "opentubex",
       "summary": "A highly customizable, privacy-focused desktop YouTube client",
       "website": "https://opentubex.org",
       "source": {
         "provider": "aur",
         "pkgbase": "opentubex-bin",
-        "aur_version": "0.39.1-1",
-        "commit_hash": "d57ca95dc98c9813c8d18156829864287abfd764",
+        "aur_version": "0.39.2-1",
+        "commit_hash": "205464b96d91e1309a7919279b92b96295f93db4",
         "type": "deb",
-        "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex_0.39.1_beta_amd64.deb",
+        "url": "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.2-beta/opentubex_0.39.2_beta_amd64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "opentubex/opentubex"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "93f1636b7beba3e056ee897b511cc314cb218fb13ebca62d25f862b29efe258c",
+        "value": "51575a284a2292e83f10f4395f243a90388206026adbb5fc5befc62155db5b12",
         "strength": "strong"
       },
       "upstream": {
@@ -632,15 +792,15 @@
         "channel": "stable",
         "policy_id": "",
         "commits_1y": 0,
-        "popularity": 1.942477,
+        "popularity": 1.684699,
         "num_votes": 10,
         "pkgbase_cluster_size": 1
       },
       "verification": {
-        "ubuntu_2404": "l4_passed",
+        "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
-        "level": "L4",
-        "verified_at": "2026-12-27T11:24:57Z"
+        "level": "L5",
+        "verified_at": "2026-12-30T10:13:37Z"
       }
     },
     {
@@ -767,24 +927,24 @@
       "name": "rosier",
       "raw_name": "rosier",
       "architecture": "amd64",
-      "version": "0.25.2",
+      "version": "0.27.0",
       "pretty_name": "rosier",
       "summary": "Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once",
       "website": "https://github.com/nao1215/rosier",
       "source": {
         "provider": "aur",
         "pkgbase": "rosier-bin",
-        "aur_version": "0.25.2-1",
-        "commit_hash": "441303c587c7727ba6d43e960212ad500f5284fe",
+        "aur_version": "0.27.0-1",
+        "commit_hash": "2027a987f73a1bbf82318784c5b8e404323ec329",
         "type": "deb",
-        "url": "https://github.com/nao1215/rosier/releases/download/v0.25.2/rosier-v0.25.2-x86_64-unknown-linux-gnu.deb",
+        "url": "https://github.com/nao1215/rosier/releases/download/v0.27.0/rosier-v0.27.0-x86_64-unknown-linux-gnu.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "nao1215/rosier"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "c28fa63add69494973fa91d1f998e1bcd2420a34e1488e1b3712c2179f6434fb",
+        "value": "2d4493a86867fe09fd0e10e1000198f919ade5868f7dacfa45b875d83495b6fc",
         "strength": "strong"
       },
       "upstream": {
@@ -800,7 +960,47 @@
         "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
         "level": "L5",
-        "verified_at": "2026-12-29T10:21:56Z"
+        "verified_at": "2026-12-30T10:13:59Z"
+      }
+    },
+    {
+      "name": "stremio-service",
+      "raw_name": "stremio-service",
+      "architecture": "amd64",
+      "version": "0.1.22-1",
+      "pretty_name": "stremio-service",
+      "summary": "The companion app of Stremio Web",
+      "website": "https://github.com/Stremio/stremio-service",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "stremio-service-bin",
+        "aur_version": "0.1.22-1",
+        "commit_hash": "efedbdaef080668b79c18b744ad008dd4156d377",
+        "type": "deb",
+        "url": "https://github.com/Stremio/stremio-service/releases/download/v0.1.22/stremio-service_amd64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "stremio/stremio-service"
+      },
+      "checksum": {
+        "algorithm": "sha512",
+        "value": "2c18b8030d88e530491db86ca2ca79c07da30858dcc22a5a681c8b62390e730e39e825462989f56a283b2403a851f029d06d17ff9784ec096799a7138c603d17",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 0.756969,
+        "num_votes": 4,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-30T10:15:01Z"
       }
     },
     {
@@ -881,6 +1081,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-28T10:47:29Z"
+      }
+    },
+    {
+      "name": "unsloth",
+      "raw_name": "unsloth",
+      "architecture": "amd64",
+      "version": "0.1.943-beta",
+      "pretty_name": "unsloth",
+      "summary": "Local UI to run and train LLMs and diffusion models",
+      "website": "https://github.com/unslothai/unsloth",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "unsloth-bin",
+        "aur_version": "0.1.943.beta-1",
+        "commit_hash": "d8e3ae04e8d015ae9299164b250b1bfd7624250d",
+        "type": "deb",
+        "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.943-beta/Unsloth-Desktop-Ubuntu.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "unslothai/unsloth"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "edea19e2dd37345a29c775d74e158ce45277b00ebba4b0abf517eed47f590629",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 6.051771,
+        "num_votes": 10,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2026-12-30T10:14:13Z"
       }
     },
     {

@@ -1,95 +1,88 @@
 {
-  "generated_at_utc": "2026-12-29T10:20:37Z",
+  "generated_at_utc": "2026-12-30T10:12:14Z",
   "dry_run": false,
   "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
-  "catalog_count": 26,
-  "exported_repo_count": 26,
+  "catalog_count": 32,
+  "exported_repo_count": 32,
   "validation_passed": true,
   "validation_errors": [],
-  "unchanged_count": 14,
-  "upgraded_count": 1,
-  "onboarded_count": 10,
+  "unchanged_count": 21,
+  "upgraded_count": 4,
+  "onboarded_count": 6,
   "quarantined_count": 1,
   "retired_overlap_removed": [],
   "upgraded": [
     {
+      "package": "hiddify",
+      "pkgbase": "hiddify-desktop-bin",
+      "old_version": "5.9.15+50915",
+      "new_version": "6.2.1+60201",
+      "level": "L5"
+    },
+    {
+      "package": "macro-hard-todo",
+      "pkgbase": "macrohard-todo-bin",
+      "old_version": "0.4.2",
+      "new_version": "0.4.3",
+      "level": "L5"
+    },
+    {
+      "package": "opentubex",
+      "pkgbase": "opentubex-bin",
+      "old_version": "0.39.1",
+      "new_version": "0.39.2",
+      "level": "L5"
+    },
+    {
       "package": "rosier",
       "pkgbase": "rosier-bin",
-      "old_version": "0.23.1",
-      "new_version": "0.25.2",
+      "old_version": "0.25.2",
+      "new_version": "0.27.0",
       "level": "L5"
     }
   ],
   "onboarded": [
     {
-      "package": "esp-home-device-builder",
-      "pkgbase": "esphome-desktop-bin",
-      "version": "1.4.0",
+      "package": "unsloth",
+      "pkgbase": "unsloth-bin",
+      "version": "0.1.943-beta",
       "level": "L4",
-      "github_repo": "esphome/esphome-desktop"
+      "github_repo": "unslothai/unsloth"
     },
     {
-      "package": "pandora-launcher",
-      "pkgbase": "pandora-launcher-bin",
-      "version": "6.0.0",
+      "package": "hyprism",
+      "pkgbase": "hyprism-bin",
+      "version": "4.0.0",
       "level": "L4",
-      "github_repo": "moulberry/pandoralauncher"
+      "github_repo": "hyprismteam/hyprism"
     },
     {
-      "package": "tasksorg-llc-tasks-org",
-      "pkgbase": "tasks-bin",
-      "version": "15.16.0",
+      "package": "learnx",
+      "pkgbase": "learnx-bin",
+      "version": "19.6.0",
       "level": "L4",
-      "github_repo": "tasks/tasks"
+      "github_repo": "robertying/learnx"
     },
     {
-      "package": "detour",
-      "pkgbase": "detour-bin",
-      "version": "0.7.3",
+      "package": "stremio-service",
+      "pkgbase": "stremio-service-bin",
+      "version": "0.1.22-1",
       "level": "L4",
-      "github_repo": "inotsleep/detour"
+      "github_repo": "stremio/stremio-service"
     },
     {
-      "package": "youwee",
-      "pkgbase": "youwee-bin",
-      "version": "0.22.0",
+      "package": "nimbra",
+      "pkgbase": "nimbra-bin",
+      "version": "0.1.91",
       "level": "L4",
-      "github_repo": "vanloctech/youwee"
+      "github_repo": "nimbra-mail/desktop"
     },
     {
-      "package": "open-pdf-studio",
-      "pkgbase": "open-pdf-studio-bin",
-      "version": "2026.52.8",
+      "package": "clima",
+      "pkgbase": "clima-bin",
+      "version": "0.1.0-1",
       "level": "L4",
-      "github_repo": "openaec-foundation/open-pdf-studio"
-    },
-    {
-      "package": "macro-hard-todo",
-      "pkgbase": "macrohard-todo-bin",
-      "version": "0.4.2",
-      "level": "L4",
-      "github_repo": "lei-ctyh/macrohardtodo"
-    },
-    {
-      "package": "alpha-harness",
-      "pkgbase": "alpha-harness",
-      "version": "2026.12.4",
-      "level": "L4",
-      "github_repo": "residual-lab/alpha-harness"
-    },
-    {
-      "package": "qubit",
-      "pkgbase": "qubit-bin",
-      "version": "0.6.0",
-      "level": "L4",
-      "github_repo": "loopyreviews/qubit"
-    },
-    {
-      "package": "libreoffice-impress-templates-all",
-      "pkgbase": "libreoffice-impress-templates",
-      "version": "2.2.20160725-0ubuntu1",
-      "level": "L4",
-      "github_repo": "dohliam/libreoffice-impress-templates"
+      "github_repo": "adriantaf/clima"
     }
   ]
 }

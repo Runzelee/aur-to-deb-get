@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "hyprism"
+raw_name = "hyprism"
+architecture = "amd64"
+version = "4.0.0"
+pretty_name = "hyprism"
+summary = "A multiplatform Hytale launcher with mod manager and more! (binary version)"
+website = "https://github.com/hyprismteam/Hyprism"
+
+[source]
+provider = "aur"
+pkgbase = "hyprism-bin"
+aur_version = "4.0.0-1"
+commit_hash = "68ebf9724b4c74032eefea63e10ff3a3c35270ad"
+type = "deb"
+url = "https://github.com/hyprismteam/Hyprism/releases/download/v4.0.0/HyPrism-linux-x64-4.0.0.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "hyprismteam/hyprism"
+
+[checksum]
+algorithm = "sha256"
+value = "5e9af70f27ee1b107fb1fcb83ff6f0cfc05fe46271113b6fcf52f0310793cb13"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.051798
+num_votes = 4
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-30T10:14:28Z"

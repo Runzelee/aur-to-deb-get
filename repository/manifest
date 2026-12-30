@@ -1,6 +1,7 @@
 https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository
 alpha-harness
 armbian-imager
+clima
 compress-pdf
 concat
 deadlock-mod-manager
@@ -8,10 +9,13 @@ detour
 esp-home-device-builder
 freehand-desktop
 hiddify
+hyprism
 iloader
+learnx
 libreoffice-impress-templates-all
 macro-hard-todo
 music-assistant
+nimbra
 open-pdf-studio
 openlogi
 opentubex
@@ -19,8 +23,10 @@ pandora-launcher
 qubit
 recomp-launcher
 rosier
+stremio-service
 tasksorg-llc-tasks-org
 termimus
+unsloth
 viewrs
 vrcx-0
 winboat

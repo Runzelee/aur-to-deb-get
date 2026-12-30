@@ -4,7 +4,7 @@ schema_version = 1
 name = "hiddify"
 raw_name = "hiddify"
 architecture = "amd64"
-version = "5.9.15+50915"
+version = "6.2.1+60201"
 pretty_name = "hiddify"
 summary = "Multi-platform auto-proxy client supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH, and more. Open-source, secure, and ad-free."
 website = "https://github.com/hiddify/hiddify-app"
@@ -12,17 +12,17 @@ website = "https://github.com/hiddify/hiddify-app"
 [source]
 provider = "aur"
 pkgbase = "hiddify-desktop-bin"
-aur_version = "5.9.15-1"
-commit_hash = "d976292c495248d0ce9c4900f514081ad373f736"
+aur_version = "6.2.1-1"
+commit_hash = "857798575003fc662a98ee9577eb5055b4f4c7fa"
 type = "deb"
-url = "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb"
+url = "https://github.com/hiddify/hiddify-app/releases/download/v6.2.1/Hiddify-Debian-x64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "hiddify/hiddify-app"
 
 [checksum]
 algorithm = "sha256"
-value = "f90762994b274e0b51c871739f4b6bc8ea7cda3139f897efc49e101fc5c00d77"
+value = "61d6e5a65fe1e60a822a1ecddfdd4163be57e42b098df326dc191760d36d0871"
 strength = "strong"
 
 [upstream]
@@ -35,7 +35,7 @@ num_votes = 2
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-27T11:32:29Z"
+level = "L5"
+verified_at = "2026-12-30T10:12:51Z"

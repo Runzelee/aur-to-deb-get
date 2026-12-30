@@ -4,7 +4,7 @@ schema_version = 1
 name = "opentubex"
 raw_name = "opentubex"
 architecture = "amd64"
-version = "0.39.1"
+version = "0.39.2"
 pretty_name = "opentubex"
 summary = "A highly customizable, privacy-focused desktop YouTube client"
 website = "https://opentubex.org"
@@ -12,17 +12,17 @@ website = "https://opentubex.org"
 [source]
 provider = "aur"
 pkgbase = "opentubex-bin"
-aur_version = "0.39.1-1"
-commit_hash = "d57ca95dc98c9813c8d18156829864287abfd764"
+aur_version = "0.39.2-1"
+commit_hash = "205464b96d91e1309a7919279b92b96295f93db4"
 type = "deb"
-url = "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex_0.39.1_beta_amd64.deb"
+url = "https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.2-beta/opentubex_0.39.2_beta_amd64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "opentubex/opentubex"
 
 [checksum]
 algorithm = "sha256"
-value = "93f1636b7beba3e056ee897b511cc314cb218fb13ebca62d25f862b29efe258c"
+value = "51575a284a2292e83f10f4395f243a90388206026adbb5fc5befc62155db5b12"
 strength = "strong"
 
 [upstream]
@@ -30,12 +30,12 @@ vendor = ""
 channel = "stable"
 policy_id = ""
 commits_1y = 0
-popularity = 1.942477
+popularity = 1.684699
 num_votes = 10
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-27T11:24:57Z"
+level = "L5"
+verified_at = "2026-12-30T10:13:37Z"

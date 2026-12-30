@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='clima'
+WEBSITE='https://github.com/adriantaf/clima'
+SUMMARY='Native weather application for GNOME with data from Open-Meteo'
+URL='https://github.com/adriantaf/clima/releases/download/0.1.0/clima_0.1.0-1_amd64.deb'
+VERSION_PUBLISHED='0.1.0-1'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "8013a4b1071d8724b1b4400ecde56f6c92801e75cad8e1109241601b6c4a5b5b" ]] || return 1
+}

@@ -4,7 +4,7 @@ schema_version = 1
 name = "macro-hard-todo"
 raw_name = "macro-hard-todo"
 architecture = "amd64"
-version = "0.4.2"
+version = "0.4.3"
 pretty_name = "macro-hard-todo"
 summary = "MacroHard Todo - a local-first task manager"
 website = "https://github.com/lei-ctyh/MacroHardTodo"
@@ -12,17 +12,17 @@ website = "https://github.com/lei-ctyh/MacroHardTodo"
 [source]
 provider = "aur"
 pkgbase = "macrohard-todo-bin"
-aur_version = "0.4.2-1"
-commit_hash = "e1decf1cae89bd1db9ef0d9d6276d3531864594e"
+aur_version = "0.4.3-1"
+commit_hash = "78c877d2cd1048c5eab6b7c908672f8a69d52a19"
 type = "deb"
-url = "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb"
+url = "https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.3/MacroHard.Todo_0.4.3_amd64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "lei-ctyh/macrohardtodo"
 
 [checksum]
 algorithm = "sha256"
-value = "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81"
+value = "9ecfac4385269a8fd72f4808e60d92bf8d521421533aac0aa119cdbf68a4e175"
 strength = "strong"
 
 [upstream]
@@ -35,7 +35,7 @@ num_votes = 1
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-29T10:24:28Z"
+level = "L5"
+verified_at = "2026-12-30T10:13:13Z"

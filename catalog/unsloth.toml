@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "unsloth"
+raw_name = "unsloth"
+architecture = "amd64"
+version = "0.1.943-beta"
+pretty_name = "unsloth"
+summary = "Local UI to run and train LLMs and diffusion models"
+website = "https://github.com/unslothai/unsloth"
+
+[source]
+provider = "aur"
+pkgbase = "unsloth-bin"
+aur_version = "0.1.943.beta-1"
+commit_hash = "d8e3ae04e8d015ae9299164b250b1bfd7624250d"
+type = "deb"
+url = "https://github.com/unslothai/unsloth/releases/download/v0.1.943-beta/Unsloth-Desktop-Ubuntu.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "unslothai/unsloth"
+
+[checksum]
+algorithm = "sha256"
+value = "edea19e2dd37345a29c775d74e158ce45277b00ebba4b0abf517eed47f590629"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 6.051771
+num_votes = 10
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-30T10:14:13Z"

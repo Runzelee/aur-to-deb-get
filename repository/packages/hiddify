@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='hiddify'
 WEBSITE='https://github.com/hiddify/hiddify-app'
 SUMMARY='Multi-platform auto-proxy client supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH, and more. Open-source, secure, and ad-free.'
-URL='https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb'
-VERSION_PUBLISHED='5.9.15+50915'
+URL='https://github.com/hiddify/hiddify-app/releases/download/v6.2.1/Hiddify-Debian-x64.deb'
+VERSION_PUBLISHED='6.2.1+60201'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "f90762994b274e0b51c871739f4b6bc8ea7cda3139f897efc49e101fc5c00d77" ]] || return 1
+    [[ "${actual%% *}" == "61d6e5a65fe1e60a822a1ecddfdd4163be57e42b098df326dc191760d36d0871" ]] || return 1
 }

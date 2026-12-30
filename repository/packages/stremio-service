@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='stremio-service'
+WEBSITE='https://github.com/Stremio/stremio-service'
+SUMMARY='The companion app of Stremio Web'
+URL='https://github.com/Stremio/stremio-service/releases/download/v0.1.22/stremio-service_amd64.deb'
+VERSION_PUBLISHED='0.1.22-1'
+post_download() {
+    local actual
+    actual=$(sha512sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "2c18b8030d88e530491db86ca2ca79c07da30858dcc22a5a681c8b62390e730e39e825462989f56a283b2403a851f029d06d17ff9784ec096799a7138c603d17" ]] || return 1
+}

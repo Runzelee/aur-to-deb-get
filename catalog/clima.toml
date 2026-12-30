@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "clima"
+raw_name = "clima"
+architecture = "amd64"
+version = "0.1.0-1"
+pretty_name = "clima"
+summary = "Native weather application for GNOME with data from Open-Meteo"
+website = "https://github.com/adriantaf/clima"
+
+[source]
+provider = "aur"
+pkgbase = "clima-bin"
+aur_version = "0.1.0-1"
+commit_hash = "9b4412202ea3cbecfa70dab35c21ac458d6f6e2e"
+type = "deb"
+url = "https://github.com/adriantaf/clima/releases/download/0.1.0/clima_0.1.0-1_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "adriantaf/clima"
+
+[checksum]
+algorithm = "sha256"
+value = "8013a4b1071d8724b1b4400ecde56f6c92801e75cad8e1109241601b6c4a5b5b"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.752614
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-30T10:15:24Z"

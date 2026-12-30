@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='opentubex'
 WEBSITE='https://opentubex.org'
 SUMMARY='A highly customizable, privacy-focused desktop YouTube client'
-URL='https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.1-beta/opentubex_0.39.1_beta_amd64.deb'
-VERSION_PUBLISHED='0.39.1'
+URL='https://github.com/OpenTubeX/OpenTubeX/releases/download/v0.39.2-beta/opentubex_0.39.2_beta_amd64.deb'
+VERSION_PUBLISHED='0.39.2'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "93f1636b7beba3e056ee897b511cc314cb218fb13ebca62d25f862b29efe258c" ]] || return 1
+    [[ "${actual%% *}" == "51575a284a2292e83f10f4395f243a90388206026adbb5fc5befc62155db5b12" ]] || return 1
 }

@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='learnx'
+WEBSITE='https://github.com/robertying/learnX'
+SUMMARY='App for Tsinghua University Web Learning'
+URL='https://github.com/robertying/learnX/releases/download/v19.6.0/learnX-linux-amd64-v19.6.0.deb'
+VERSION_PUBLISHED='19.6.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "09e26e193c1eca2fe11c700162c5e8f9394075a0f7d4f6a196137a3d96d4046d" ]] || return 1
+}

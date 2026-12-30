@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='hyprism'
+WEBSITE='https://github.com/hyprismteam/Hyprism'
+SUMMARY='A multiplatform Hytale launcher with mod manager and more! (binary version)'
+URL='https://github.com/hyprismteam/Hyprism/releases/download/v4.0.0/HyPrism-linux-x64-4.0.0.deb'
+VERSION_PUBLISHED='4.0.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "5e9af70f27ee1b107fb1fcb83ff6f0cfc05fe46271113b6fcf52f0310793cb13" ]] || return 1
+}

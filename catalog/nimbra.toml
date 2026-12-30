@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "nimbra"
+raw_name = "nimbra"
+architecture = "amd64"
+version = "0.1.91"
+pretty_name = "nimbra"
+summary = "A calm, fast email client"
+website = "https://nimbra.me"
+
+[source]
+provider = "aur"
+pkgbase = "nimbra-bin"
+aur_version = "0.1.91-1"
+commit_hash = "2bf3805b855ca779ad25c9bb0ce509d2b56c1bfd"
+type = "deb"
+url = "https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "nimbra-mail/desktop"
+
+[checksum]
+algorithm = "sha256"
+value = "a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.752781
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-30T10:15:12Z"

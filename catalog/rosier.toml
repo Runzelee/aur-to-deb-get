@@ -4,7 +4,7 @@ schema_version = 1
 name = "rosier"
 raw_name = "rosier"
 architecture = "amd64"
-version = "0.25.2"
+version = "0.27.0"
 pretty_name = "rosier"
 summary = "Fast viewer for huge folders of pictures, videos, comics and manga. Watch up to four at once"
 website = "https://github.com/nao1215/rosier"
@@ -12,17 +12,17 @@ website = "https://github.com/nao1215/rosier"
 [source]
 provider = "aur"
 pkgbase = "rosier-bin"
-aur_version = "0.25.2-1"
-commit_hash = "441303c587c7727ba6d43e960212ad500f5284fe"
+aur_version = "0.27.0-1"
+commit_hash = "2027a987f73a1bbf82318784c5b8e404323ec329"
 type = "deb"
-url = "https://github.com/nao1215/rosier/releases/download/v0.25.2/rosier-v0.25.2-x86_64-unknown-linux-gnu.deb"
+url = "https://github.com/nao1215/rosier/releases/download/v0.27.0/rosier-v0.27.0-x86_64-unknown-linux-gnu.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "nao1215/rosier"
 
 [checksum]
 algorithm = "sha256"
-value = "c28fa63add69494973fa91d1f998e1bcd2420a34e1488e1b3712c2179f6434fb"
+value = "2d4493a86867fe09fd0e10e1000198f919ade5868f7dacfa45b875d83495b6fc"
 strength = "strong"
 
 [upstream]
@@ -38,4 +38,4 @@ pkgbase_cluster_size = 1
 ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
 level = "L5"
-verified_at = "2026-12-29T10:21:56Z"
+verified_at = "2026-12-30T10:13:59Z"

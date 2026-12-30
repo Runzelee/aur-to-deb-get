@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='macro-hard-todo'
 WEBSITE='https://github.com/lei-ctyh/MacroHardTodo'
 SUMMARY='MacroHard Todo - a local-first task manager'
-URL='https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.2/MacroHard.Todo_0.4.2_amd64.deb'
-VERSION_PUBLISHED='0.4.2'
+URL='https://github.com/lei-ctyh/MacroHardTodo/releases/download/v0.4.3/MacroHard.Todo_0.4.3_amd64.deb'
+VERSION_PUBLISHED='0.4.3'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "20e9a9297741da26e9a14886899f47c5d0d277e9ae9880f948259595aefe2a81" ]] || return 1
+    [[ "${actual%% *}" == "9ecfac4385269a8fd72f4808e60d92bf8d521421533aac0aa119cdbf68a4e175" ]] || return 1
 }

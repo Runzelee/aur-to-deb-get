@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "stremio-service"
+raw_name = "stremio-service"
+architecture = "amd64"
+version = "0.1.22-1"
+pretty_name = "stremio-service"
+summary = "The companion app of Stremio Web"
+website = "https://github.com/Stremio/stremio-service"
+
+[source]
+provider = "aur"
+pkgbase = "stremio-service-bin"
+aur_version = "0.1.22-1"
+commit_hash = "efedbdaef080668b79c18b744ad008dd4156d377"
+type = "deb"
+url = "https://github.com/Stremio/stremio-service/releases/download/v0.1.22/stremio-service_amd64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "stremio/stremio-service"
+
+[checksum]
+algorithm = "sha512"
+value = "2c18b8030d88e530491db86ca2ca79c07da30858dcc22a5a681c8b62390e730e39e825462989f56a283b2403a851f029d06d17ff9784ec096799a7138c603d17"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 0.756969
+num_votes = 4
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2026-12-30T10:15:01Z"
