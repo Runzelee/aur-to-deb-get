@@ -12,8 +12,8 @@ website = "https://github.com/nab138/iloader"
 [source]
 provider = "aur"
 pkgbase = "iloader-bin"
-aur_version = "2.4.8-1"
-commit_hash = "ddbd03c2495414cae087e2c29d961c57a41a13e0"
+aur_version = "2.4.8-2"
+commit_hash = "4d5ce83b7932d180439efa3fec0eeac7c687a42a"
 type = "deb"
 url = "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-linux-amd64.deb"
 domain = "github.com"
@@ -30,12 +30,12 @@ vendor = ""
 channel = "stable"
 policy_id = ""
 commits_1y = 0
-popularity = 1.656176
-num_votes = 10
+popularity = 2.591610
+num_votes = 11
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-27T11:32:20Z"
+level = "L5"
+verified_at = "2026-12-31T10:03:56Z"

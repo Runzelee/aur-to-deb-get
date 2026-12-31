@@ -1,88 +1,38 @@
 {
-  "generated_at_utc": "2026-12-30T10:12:14Z",
+  "generated_at_utc": "2026-12-31T10:03:14Z",
   "dry_run": false,
   "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
   "catalog_count": 32,
   "exported_repo_count": 32,
   "validation_passed": true,
   "validation_errors": [],
-  "unchanged_count": 21,
-  "upgraded_count": 4,
-  "onboarded_count": 6,
-  "quarantined_count": 1,
+  "unchanged_count": 28,
+  "upgraded_count": 3,
+  "onboarded_count": 0,
+  "quarantined_count": 2,
   "retired_overlap_removed": [],
   "upgraded": [
     {
-      "package": "hiddify",
-      "pkgbase": "hiddify-desktop-bin",
-      "old_version": "5.9.15+50915",
-      "new_version": "6.2.1+60201",
+      "package": "iloader",
+      "pkgbase": "iloader-bin",
+      "old_version": "2.4.8",
+      "new_version": "2.4.8",
       "level": "L5"
     },
     {
-      "package": "macro-hard-todo",
-      "pkgbase": "macrohard-todo-bin",
-      "old_version": "0.4.2",
-      "new_version": "0.4.3",
+      "package": "openlogi",
+      "pkgbase": "openlogi-bin",
+      "old_version": "0.9.0",
+      "new_version": "0.9.1",
       "level": "L5"
     },
     {
-      "package": "opentubex",
-      "pkgbase": "opentubex-bin",
-      "old_version": "0.39.1",
-      "new_version": "0.39.2",
-      "level": "L5"
-    },
-    {
-      "package": "rosier",
-      "pkgbase": "rosier-bin",
-      "old_version": "0.25.2",
-      "new_version": "0.27.0",
+      "package": "viewrs",
+      "pkgbase": "viewrs-bin",
+      "old_version": "0.2.37",
+      "new_version": "0.3.0",
       "level": "L5"
     }
   ],
-  "onboarded": [
-    {
-      "package": "unsloth",
-      "pkgbase": "unsloth-bin",
-      "version": "0.1.943-beta",
-      "level": "L4",
-      "github_repo": "unslothai/unsloth"
-    },
-    {
-      "package": "hyprism",
-      "pkgbase": "hyprism-bin",
-      "version": "4.0.0",
-      "level": "L4",
-      "github_repo": "hyprismteam/hyprism"
-    },
-    {
-      "package": "learnx",
-      "pkgbase": "learnx-bin",
-      "version": "19.6.0",
-      "level": "L4",
-      "github_repo": "robertying/learnx"
-    },
-    {
-      "package": "stremio-service",
-      "pkgbase": "stremio-service-bin",
-      "version": "0.1.22-1",
-      "level": "L4",
-      "github_repo": "stremio/stremio-service"
-    },
-    {
-      "package": "nimbra",
-      "pkgbase": "nimbra-bin",
-      "version": "0.1.91",
-      "level": "L4",
-      "github_repo": "nimbra-mail/desktop"
-    },
-    {
-      "package": "clima",
-      "pkgbase": "clima-bin",
-      "version": "0.1.0-1",
-      "level": "L4",
-      "github_repo": "adriantaf/clima"
-    }
-  ]
+  "onboarded": []
 }

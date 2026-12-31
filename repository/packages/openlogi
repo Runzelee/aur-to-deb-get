@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='openlogi'
 WEBSITE='https://github.com/AprilNEA/OpenLogi'
 SUMMARY='A native, local-first alternative to Logitech Options+'
-URL='https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb'
-VERSION_PUBLISHED='0.9.0'
+URL='https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.1/openlogi-v0.9.1-linux-amd64.deb'
+VERSION_PUBLISHED='0.9.1'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "a53d485ba25db1dc71c3d49f82eee0ce9ba8b449f05a50f110895b310ef2cefb" ]] || return 1
+    [[ "${actual%% *}" == "4c6ad4ca68d65e5043faf2eca28e7d06c19aa8ee4545f527ffe5ad076aa4ddab" ]] || return 1
 }

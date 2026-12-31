@@ -4,7 +4,7 @@ schema_version = 1
 name = "openlogi"
 raw_name = "openlogi"
 architecture = "amd64"
-version = "0.9.0"
+version = "0.9.1"
 pretty_name = "openlogi"
 summary = "A native, local-first alternative to Logitech Options+"
 website = "https://github.com/AprilNEA/OpenLogi"
@@ -12,17 +12,17 @@ website = "https://github.com/AprilNEA/OpenLogi"
 [source]
 provider = "aur"
 pkgbase = "openlogi-bin"
-aur_version = "v0.9.0-1"
-commit_hash = "02826adea0e91ea60767b397ea906d44f4985070"
+aur_version = "v0.9.1-1"
+commit_hash = "ac8298090efd74b01b734cd94f96112ef2539053"
 type = "deb"
-url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.0/openlogi-v0.9.0-linux-amd64.deb"
+url = "https://github.com/AprilNEA/OpenLogi/releases/download/v0.9.1/openlogi-v0.9.1-linux-amd64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "aprilnea/openlogi"
 
 [checksum]
 algorithm = "sha256"
-value = "a53d485ba25db1dc71c3d49f82eee0ce9ba8b449f05a50f110895b310ef2cefb"
+value = "4c6ad4ca68d65e5043faf2eca28e7d06c19aa8ee4545f527ffe5ad076aa4ddab"
 strength = "strong"
 
 [upstream]
@@ -30,12 +30,12 @@ vendor = ""
 channel = "stable"
 policy_id = ""
 commits_1y = 0
-popularity = 1.853676
-num_votes = 11
+popularity = 3.453219
+num_votes = 13
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-27T11:26:49Z"
+level = "L5"
+verified_at = "2026-12-31T10:04:10Z"

@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-30T10:12:14Z",
+  "updated_at_utc": "2026-12-31T10:03:14Z",
   "items": [
     {
       "package": "concat",
@@ -7,6 +7,13 @@
       "action": "upgrade_size_exceeded",
       "reason": "size=161390806 > 157286400",
       "kept_version": "0.2.14"
+    },
+    {
+      "package": "throne",
+      "pkgbase": "throne-bin",
+      "action": "onboard_deferred_systemd",
+      "reason": "contains systemd units: usr/lib/systemd/system/throne-web.service,usr/lib/systemd/system/throne.service",
+      "candidate_version": "1.5.0"
     }
   ]
 }

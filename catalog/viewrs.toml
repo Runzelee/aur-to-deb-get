@@ -4,7 +4,7 @@ schema_version = 1
 name = "viewrs"
 raw_name = "viewrs"
 architecture = "amd64"
-version = "0.2.37"
+version = "0.3.0"
 pretty_name = "viewrs"
 summary = "Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI"
 website = "https://github.com/pandaJS404/ViewRS"
@@ -12,17 +12,17 @@ website = "https://github.com/pandaJS404/ViewRS"
 [source]
 provider = "aur"
 pkgbase = "viewrs-bin"
-aur_version = "0.2.37-1"
-commit_hash = "53b635b94c27535a026a07e1e28101b52406a0d0"
+aur_version = "0.3.0-2"
+commit_hash = "3fd54c2f6901c8f653ae4401b2917dd1d87378fc"
 type = "deb"
-url = "https://github.com/pandaJS404/ViewRS/releases/download/v0.2.37/ViewRS-v0.2.37-linux-x64.deb"
+url = "https://github.com/pandaJS404/ViewRS/releases/download/v0.3.0/ViewRS-v0.3.0-linux-x64.deb"
 domain = "github.com"
 is_github_release = true
 github_repo = "pandajs404/viewrs"
 
 [checksum]
 algorithm = "sha256"
-value = "b86158fc178b9711b1ead8ad86e9b6f0052c4fe0dcf790bb41777f15ecd11d08"
+value = "89a4ebaae6a521191b416ee6d22baeda6a0d795e6125ea0375d9422b25ae10fe"
 strength = "strong"
 
 [upstream]
@@ -35,7 +35,7 @@ num_votes = 1
 pkgbase_cluster_size = 1
 
 [verification]
-ubuntu_2404 = "l4_passed"
+ubuntu_2404 = "l5_passed"
 ubuntu_2604 = "pending"
-level = "L4"
-verified_at = "2026-12-28T10:47:09Z"
+level = "L5"
+verified_at = "2026-12-31T10:04:20Z"
