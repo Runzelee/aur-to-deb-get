@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='unsloth'
 WEBSITE='https://github.com/unslothai/unsloth'
 SUMMARY='Local UI to run and train LLMs and diffusion models'
-URL='https://github.com/unslothai/unsloth/releases/download/v0.1.943-beta/Unsloth-Desktop-Ubuntu.deb'
-VERSION_PUBLISHED='0.1.943-beta'
+URL='https://github.com/unslothai/unsloth/releases/download/v0.1.944-beta/Unsloth-Desktop-Ubuntu.deb'
+VERSION_PUBLISHED='0.1.944-beta'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "edea19e2dd37345a29c775d74e158ce45277b00ebba4b0abf517eed47f590629" ]] || return 1
+    [[ "${actual%% *}" == "5f7f9f1cda683aa68fe32ea76212c6e4b9fe611a88bed150f555dd6aca27b2a7" ]] || return 1
 }

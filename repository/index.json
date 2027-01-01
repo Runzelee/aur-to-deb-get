@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-31T10:03:14Z",
+  "generated_at_utc": "2027-01-01T10:33:39Z",
   "package_count": 32,
   "packages": [
     {
@@ -647,24 +647,24 @@
       "name": "nimbra",
       "raw_name": "nimbra",
       "architecture": "amd64",
-      "version": "0.1.91",
+      "version": "0.1.94",
       "pretty_name": "nimbra",
       "summary": "A calm, fast email client",
       "website": "https://nimbra.me",
       "source": {
         "provider": "aur",
         "pkgbase": "nimbra-bin",
-        "aur_version": "0.1.91-1",
-        "commit_hash": "2bf3805b855ca779ad25c9bb0ce509d2b56c1bfd",
+        "aur_version": "0.1.94-1",
+        "commit_hash": "f0879f3f58f43291f0fbf71081f653e6c5c42d43",
         "type": "deb",
-        "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb",
+        "url": "https://github.com/nimbra-mail/desktop/releases/download/v0.1.94/nimbra_0.1.94_amd64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "nimbra-mail/desktop"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20",
+        "value": "9bc849615a3b677affe223f21061aa0d6ac690491915798fc141341e6ab1b926",
         "strength": "strong"
       },
       "upstream": {
@@ -677,10 +677,10 @@
         "pkgbase_cluster_size": 1
       },
       "verification": {
-        "ubuntu_2404": "l4_passed",
+        "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
-        "level": "L4",
-        "verified_at": "2026-12-30T10:15:12Z"
+        "level": "L5",
+        "verified_at": "2027-01-01T10:34:28Z"
       }
     },
     {
@@ -1087,24 +1087,24 @@
       "name": "unsloth",
       "raw_name": "unsloth",
       "architecture": "amd64",
-      "version": "0.1.943-beta",
+      "version": "0.1.944-beta",
       "pretty_name": "unsloth",
       "summary": "Local UI to run and train LLMs and diffusion models",
       "website": "https://github.com/unslothai/unsloth",
       "source": {
         "provider": "aur",
         "pkgbase": "unsloth-bin",
-        "aur_version": "0.1.943.beta-1",
-        "commit_hash": "d8e3ae04e8d015ae9299164b250b1bfd7624250d",
+        "aur_version": "0.1.944.beta-1",
+        "commit_hash": "b5c77518fa5912bd11cef185777316a3a33ab368",
         "type": "deb",
-        "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.943-beta/Unsloth-Desktop-Ubuntu.deb",
+        "url": "https://github.com/unslothai/unsloth/releases/download/v0.1.944-beta/Unsloth-Desktop-Ubuntu.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "unslothai/unsloth"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "edea19e2dd37345a29c775d74e158ce45277b00ebba4b0abf517eed47f590629",
+        "value": "5f7f9f1cda683aa68fe32ea76212c6e4b9fe611a88bed150f555dd6aca27b2a7",
         "strength": "strong"
       },
       "upstream": {
@@ -1112,39 +1112,39 @@
         "channel": "stable",
         "policy_id": "",
         "commits_1y": 0,
-        "popularity": 6.051771,
+        "popularity": 5.248724,
         "num_votes": 10,
         "pkgbase_cluster_size": 1
       },
       "verification": {
-        "ubuntu_2404": "l4_passed",
+        "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
-        "level": "L4",
-        "verified_at": "2026-12-30T10:14:13Z"
+        "level": "L5",
+        "verified_at": "2027-01-01T10:35:00Z"
       }
     },
     {
       "name": "viewrs",
       "raw_name": "viewrs",
       "architecture": "amd64",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "pretty_name": "viewrs",
       "summary": "Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI",
       "website": "https://github.com/pandaJS404/ViewRS",
       "source": {
         "provider": "aur",
         "pkgbase": "viewrs-bin",
-        "aur_version": "0.3.0-2",
-        "commit_hash": "3fd54c2f6901c8f653ae4401b2917dd1d87378fc",
+        "aur_version": "0.3.1-1",
+        "commit_hash": "71f48d29a14e9c112011cff8d5e8ab9a64bd5711",
         "type": "deb",
-        "url": "https://github.com/pandaJS404/ViewRS/releases/download/v0.3.0/ViewRS-v0.3.0-linux-x64.deb",
+        "url": "https://github.com/pandaJS404/ViewRS/releases/download/v0.3.1/ViewRS-v0.3.1-linux-x64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "pandajs404/viewrs"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "89a4ebaae6a521191b416ee6d22baeda6a0d795e6125ea0375d9422b25ae10fe",
+        "value": "08dc1633bcf4a670168b2c80b3c0d707d38e8dd9e35fcfbdce5697fc48335573",
         "strength": "strong"
       },
       "upstream": {
@@ -1160,7 +1160,7 @@
         "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
         "level": "L5",
-        "verified_at": "2026-12-31T10:04:20Z"
+        "verified_at": "2027-01-01T10:35:10Z"
       }
     },
     {

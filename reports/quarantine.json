@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-31T10:03:14Z",
+  "updated_at_utc": "2027-01-01T10:33:39Z",
   "items": [
     {
       "package": "concat",
@@ -7,6 +7,13 @@
       "action": "upgrade_size_exceeded",
       "reason": "size=161390806 > 157286400",
       "kept_version": "0.2.14"
+    },
+    {
+      "package": "hiddify",
+      "pkgbase": "hiddify-desktop-bin",
+      "action": "upgrade_check",
+      "reason": "upstream_orphaned_or_out_of_date",
+      "kept_version": "6.2.1+60201"
     },
     {
       "package": "throne",

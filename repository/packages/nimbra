@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='nimbra'
 WEBSITE='https://nimbra.me'
 SUMMARY='A calm, fast email client'
-URL='https://github.com/nimbra-mail/desktop/releases/download/v0.1.91/nimbra_0.1.91_amd64.deb'
-VERSION_PUBLISHED='0.1.91'
+URL='https://github.com/nimbra-mail/desktop/releases/download/v0.1.94/nimbra_0.1.94_amd64.deb'
+VERSION_PUBLISHED='0.1.94'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "a33236bc48a69ec05f7dd69f31c287c0f4630b748486f76affaee08a39202b20" ]] || return 1
+    [[ "${actual%% *}" == "9bc849615a3b677affe223f21061aa0d6ac690491915798fc141341e6ab1b926" ]] || return 1
 }

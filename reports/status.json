@@ -1,36 +1,36 @@
 {
-  "generated_at_utc": "2026-12-31T10:03:14Z",
+  "generated_at_utc": "2027-01-01T10:33:39Z",
   "dry_run": false,
   "repo_url": "https://raw.githubusercontent.com/Runzelee/aur-to-deb-get/main/repository",
   "catalog_count": 32,
   "exported_repo_count": 32,
   "validation_passed": true,
   "validation_errors": [],
-  "unchanged_count": 28,
+  "unchanged_count": 27,
   "upgraded_count": 3,
   "onboarded_count": 0,
-  "quarantined_count": 2,
+  "quarantined_count": 3,
   "retired_overlap_removed": [],
   "upgraded": [
     {
-      "package": "iloader",
-      "pkgbase": "iloader-bin",
-      "old_version": "2.4.8",
-      "new_version": "2.4.8",
+      "package": "nimbra",
+      "pkgbase": "nimbra-bin",
+      "old_version": "0.1.91",
+      "new_version": "0.1.94",
       "level": "L5"
     },
     {
-      "package": "openlogi",
-      "pkgbase": "openlogi-bin",
-      "old_version": "0.9.0",
-      "new_version": "0.9.1",
+      "package": "unsloth",
+      "pkgbase": "unsloth-bin",
+      "old_version": "0.1.943-beta",
+      "new_version": "0.1.944-beta",
       "level": "L5"
     },
     {
       "package": "viewrs",
       "pkgbase": "viewrs-bin",
-      "old_version": "0.2.37",
-      "new_version": "0.3.0",
+      "old_version": "0.3.0",
+      "new_version": "0.3.1",
       "level": "L5"
     }
   ],

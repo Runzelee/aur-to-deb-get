@@ -4,10 +4,10 @@ CODENAMES_SUPPORTED='noble'
 PRETTY_NAME='viewrs'
 WEBSITE='https://github.com/pandaJS404/ViewRS'
 SUMMARY='Minimalist, GPU-accelerated cross-platform image viewer built with Rust and GPUI'
-URL='https://github.com/pandaJS404/ViewRS/releases/download/v0.3.0/ViewRS-v0.3.0-linux-x64.deb'
-VERSION_PUBLISHED='0.3.0'
+URL='https://github.com/pandaJS404/ViewRS/releases/download/v0.3.1/ViewRS-v0.3.1-linux-x64.deb'
+VERSION_PUBLISHED='0.3.1'
 post_download() {
     local actual
     actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
-    [[ "${actual%% *}" == "89a4ebaae6a521191b416ee6d22baeda6a0d795e6125ea0375d9422b25ae10fe" ]] || return 1
+    [[ "${actual%% *}" == "08dc1633bcf4a670168b2c80b3c0d707d38e8dd9e35fcfbdce5697fc48335573" ]] || return 1
 }
