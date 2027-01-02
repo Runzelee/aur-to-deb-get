@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-01T10:33:39Z",
+  "updated_at_utc": "2027-01-02T09:49:38Z",
   "items": [
     {
       "package": "concat",
@@ -16,11 +16,18 @@
       "kept_version": "6.2.1+60201"
     },
     {
+      "package": "unsloth",
+      "pkgbase": "unsloth-bin",
+      "action": "upgrade_check",
+      "reason": "upstream_orphaned_or_out_of_date",
+      "kept_version": "0.1.944-beta"
+    },
+    {
       "package": "throne",
       "pkgbase": "throne-bin",
       "action": "onboard_deferred_systemd",
       "reason": "contains systemd units: usr/lib/systemd/system/throne-web.service,usr/lib/systemd/system/throne.service",
-      "candidate_version": "1.5.0"
+      "candidate_version": "1.5.1"
     }
   ]
 }

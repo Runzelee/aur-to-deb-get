@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2027-01-01T10:33:39Z",
-  "package_count": 32,
+  "generated_at_utc": "2027-01-02T09:49:38Z",
+  "package_count": 33,
   "packages": [
     {
       "name": "alpha-harness",
@@ -447,24 +447,24 @@
       "name": "iloader",
       "raw_name": "iloader",
       "architecture": "amd64",
-      "version": "2.4.8",
+      "version": "2.4.9",
       "pretty_name": "iloader",
       "summary": "User friendly sideloader",
       "website": "https://github.com/nab138/iloader",
       "source": {
         "provider": "aur",
         "pkgbase": "iloader-bin",
-        "aur_version": "2.4.8-2",
-        "commit_hash": "4d5ce83b7932d180439efa3fec0eeac7c687a42a",
+        "aur_version": "2.4.9-1",
+        "commit_hash": "208a7921f8339fb8ccd50183b8f238fb4f062195",
         "type": "deb",
-        "url": "https://github.com/nab138/iloader/releases/download/v2.4.8/iloader-linux-amd64.deb",
+        "url": "https://github.com/nab138/iloader/releases/download/v2.4.9/iloader-linux-amd64.deb",
         "domain": "github.com",
         "is_github_release": true,
         "github_repo": "nab138/iloader"
       },
       "checksum": {
         "algorithm": "sha256",
-        "value": "67768a7a487fbf4ed785e4129bb9c8aad73dc4829fab5701e033096119188532",
+        "value": "aab84bb9a059599bf913b105194dc1176362ed0d258fcfb1375726b454a13c67",
         "strength": "strong"
       },
       "upstream": {
@@ -480,7 +480,7 @@
         "ubuntu_2404": "l5_passed",
         "ubuntu_2604": "pending",
         "level": "L5",
-        "verified_at": "2026-12-31T10:03:56Z"
+        "verified_at": "2027-01-02T09:51:03Z"
       }
     },
     {
@@ -881,6 +881,46 @@
         "ubuntu_2604": "pending",
         "level": "L4",
         "verified_at": "2026-12-29T10:24:53Z"
+      }
+    },
+    {
+      "name": "read-aware",
+      "raw_name": "read-aware",
+      "architecture": "amd64",
+      "version": "0.8.0",
+      "pretty_name": "read-aware",
+      "summary": "Modern ebook reader and extensible reading agent, prebuilt binaries",
+      "website": "https://github.com/ahpxex/read-aware",
+      "source": {
+        "provider": "aur",
+        "pkgbase": "readaware-bin",
+        "aur_version": "0.8.0-1",
+        "commit_hash": "dc44b0ac689ac88a80f09a9e41e0afb5c754c17e",
+        "type": "deb",
+        "url": "https://github.com/ahpxex/read-aware/releases/download/v0.8.0/ReadAware-v0.8.0-linux-x64.deb",
+        "domain": "github.com",
+        "is_github_release": true,
+        "github_repo": "ahpxex/read-aware"
+      },
+      "checksum": {
+        "algorithm": "sha256",
+        "value": "c5c7587d29a1f4440ba294b5edda1400fe1d05d80eb4a7af95a6d99c424e19c6",
+        "strength": "strong"
+      },
+      "upstream": {
+        "vendor": "",
+        "channel": "stable",
+        "policy_id": "",
+        "commits_1y": 0,
+        "popularity": 1.0,
+        "num_votes": 1,
+        "pkgbase_cluster_size": 1
+      },
+      "verification": {
+        "ubuntu_2404": "l4_passed",
+        "ubuntu_2604": "pending",
+        "level": "L4",
+        "verified_at": "2027-01-02T09:52:10Z"
       }
     },
     {

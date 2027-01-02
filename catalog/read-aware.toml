@@ -1,0 +1,41 @@
+schema_version = 1
+
+[package]
+name = "read-aware"
+raw_name = "read-aware"
+architecture = "amd64"
+version = "0.8.0"
+pretty_name = "read-aware"
+summary = "Modern ebook reader and extensible reading agent, prebuilt binaries"
+website = "https://github.com/ahpxex/read-aware"
+
+[source]
+provider = "aur"
+pkgbase = "readaware-bin"
+aur_version = "0.8.0-1"
+commit_hash = "dc44b0ac689ac88a80f09a9e41e0afb5c754c17e"
+type = "deb"
+url = "https://github.com/ahpxex/read-aware/releases/download/v0.8.0/ReadAware-v0.8.0-linux-x64.deb"
+domain = "github.com"
+is_github_release = true
+github_repo = "ahpxex/read-aware"
+
+[checksum]
+algorithm = "sha256"
+value = "c5c7587d29a1f4440ba294b5edda1400fe1d05d80eb4a7af95a6d99c424e19c6"
+strength = "strong"
+
+[upstream]
+vendor = ""
+channel = "stable"
+policy_id = ""
+commits_1y = 0
+popularity = 1.000000
+num_votes = 1
+pkgbase_cluster_size = 1
+
+[verification]
+ubuntu_2404 = "l4_passed"
+ubuntu_2604 = "pending"
+level = "L4"
+verified_at = "2027-01-02T09:52:10Z"

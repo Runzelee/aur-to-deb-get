@@ -1,0 +1,13 @@
+DEFVER='1'
+ARCHS_SUPPORTED='amd64'
+CODENAMES_SUPPORTED='noble'
+PRETTY_NAME='read-aware'
+WEBSITE='https://github.com/ahpxex/read-aware'
+SUMMARY='Modern ebook reader and extensible reading agent, prebuilt binaries'
+URL='https://github.com/ahpxex/read-aware/releases/download/v0.8.0/ReadAware-v0.8.0-linux-x64.deb'
+VERSION_PUBLISHED='0.8.0'
+post_download() {
+    local actual
+    actual=$(sha256sum < "${CACHE_DIR}/${FILE}") || return 1
+    [[ "${actual%% *}" == "c5c7587d29a1f4440ba294b5edda1400fe1d05d80eb4a7af95a6d99c424e19c6" ]] || return 1
+}
